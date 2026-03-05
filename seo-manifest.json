@@ -1,0 +1,289 @@
+{
+  "siteTitle": "The CRO Mastermind: Website Optimization Training for 1% Marketers",
+  "siteDescription": "If you're here, you know your website is your BIGGEST money generator... not a cost center. Optimizing a website through conversion rate optimization (CRO) is truly the highest ROI marketing activity you can do. This is written by a team of CRO experts who ran billions in Ecommerce campaigns and thousands of split tests",
+  "siteUrl": "https://cromastermind.com",
+  "generatedAt": "2026-03-05T09:03:55.389Z",
+  "articles": [
+    {
+      "slug": "ab-testing-bias",
+      "title": "Why Sequential A/B Tests Give You False Winners",
+      "metaDescription": "Sequential testing bias creates false positives in A/B tests. Learn why 95% confidence misleads CROs and how early stopping inflates winner rates by 30% or more.",
+      "categorySlug": "advanced-split-testing",
+      "categoryLabel": "Advanced Split Testing",
+      "datePublished": "2026-03-05",
+      "dateModified": "2026-03-05",
+      "url": "https://cromastermind.com/articles/ab-testing-bias"
+    },
+    {
+      "slug": "sample-ratio-test-data",
+      "title": "How to Detect Sample Ratio Mismatch in Split Tests",
+      "metaDescription": "Sample ratio mismatch corrupts split test results silently. Learn the chi-square test method, a calculator template, and red flags from real broken tests.",
+      "categorySlug": "advanced-split-testing",
+      "categoryLabel": "Advanced Split Testing",
+      "datePublished": "2026-03-04",
+      "dateModified": "2026-03-04",
+      "url": "https://cromastermind.com/articles/sample-ratio-test-data"
+    },
+    {
+      "slug": "multi-armed-bandit-testing",
+      "title": "When Multi-Armed Bandits Beat Traditional A/B Tests",
+      "metaDescription": "Learn when multi armed bandit testing outperforms fixed-horizon A/B tests. Get a decision framework based on traffic, opportunity cost, and Thompson Sampling implementation.",
+      "categorySlug": "advanced-split-testing",
+      "categoryLabel": "Advanced Split Testing",
+      "datePublished": "2026-03-02",
+      "dateModified": "2026-03-02",
+      "url": "https://cromastermind.com/articles/multi-armed-bandit-testing"
+    },
+    {
+      "slug": "page-level-interaction-effects-testing",
+      "title": "How to Test for Interaction Effects Across Pages",
+      "metaDescription": "Interaction effects testing reveals why winning variations tank site-wide conversion. Learn detection methods before deploying changes that kill your numbers.",
+      "categorySlug": "advanced-split-testing",
+      "categoryLabel": "Advanced Split Testing",
+      "datePublished": "2026-02-28",
+      "dateModified": "2026-02-28",
+      "url": "https://cromastermind.com/articles/page-level-interaction-effects-testing"
+    },
+    {
+      "slug": "minimum-detectable-effect",
+      "title": "Calculate Minimum Detectable Effect Before Testing",
+      "metaDescription": "Learn how to calculate minimum detectable effect before running A/B tests. Prevent wasted experiments on changes too subtle for your traffic to measure.",
+      "categorySlug": "advanced-split-testing",
+      "categoryLabel": "Advanced Split Testing",
+      "datePublished": "2026-02-26",
+      "dateModified": "2026-02-26",
+      "url": "https://cromastermind.com/articles/minimum-detectable-effect"
+    },
+    {
+      "slug": "5-hero-section-formulas",
+      "title": "5 Hero Section Formulas That Convert Cold Traffic",
+      "metaDescription": "These 5 hero section formulas convert cold traffic by matching message to awareness level. Based on 200+ landing page teardowns and real conversion data.",
+      "categorySlug": "landing-page-mastery",
+      "categoryLabel": "Landing Page Mastery",
+      "datePublished": "2026-02-25",
+      "dateModified": "2026-02-25",
+      "url": "https://cromastermind.com/articles/5-hero-section-formulas"
+    },
+    {
+      "slug": "form-length-and-lead-quality",
+      "title": "How Form Length Affects Lead Quality vs Quantity",
+      "metaDescription": "Form length optimization data from 47 B2B tests reveals when longer forms boost ROI despite lower submissions. See the real cost-per-qualified-lead numbers.",
+      "categorySlug": "landing-page-mastery",
+      "categoryLabel": "Landing Page Mastery",
+      "datePublished": "2026-02-23",
+      "dateModified": "2026-02-23",
+      "url": "https://cromastermind.com/articles/form-length-and-lead-quality"
+    },
+    {
+      "slug": "exit-intent-data-for-landing-pages",
+      "title": "What Exit Intent Data Reveals About Landing Page Friction",
+      "metaDescription": "Exit intent optimization goes beyond popups. Learn to analyze exit patterns, scroll depth at abandonment, and diagnose conversion barriers with precision data.",
+      "categorySlug": "landing-page-mastery",
+      "categoryLabel": "Landing Page Mastery",
+      "datePublished": "2026-02-21",
+      "dateModified": "2026-02-21",
+      "url": "https://cromastermind.com/articles/exit-intent-data-for-landing-pages"
+    },
+    {
+      "slug": "social-proof-placement",
+      "title": "Where to Place Social Proof for Maximum Impact",
+      "metaDescription": "23 split tests reveal why logo bars fail and contextual testimonials near objection points consistently lift conversions. See the data on social proof placement.",
+      "categorySlug": "landing-page-mastery",
+      "categoryLabel": "Landing Page Mastery",
+      "datePublished": "2026-02-19",
+      "dateModified": "2026-02-19",
+      "url": "https://cromastermind.com/articles/social-proof-placement"
+    },
+    {
+      "slug": "mobile-page-speed-load-time",
+      "title": "Mobile Landing Page Speed: The 2 Second Benchmark",
+      "metaDescription": "Every 100ms of mobile landing page speed loss cuts conversions by 1.1%. Learn the technical fixes that actually move the needle and hit the 2 second benchmark.",
+      "categorySlug": "landing-page-mastery",
+      "categoryLabel": "Landing Page Mastery",
+      "datePublished": "2026-02-18",
+      "dateModified": "2026-02-18",
+      "url": "https://cromastermind.com/articles/mobile-page-speed-load-time"
+    },
+    {
+      "slug": "purchase-anxiety",
+      "title": "How to Write Copy That Reduces Purchase Anxiety",
+      "metaDescription": "Learn to reduce purchase anxiety with six proven linguistic patterns that address buyer hesitation. Specific copy frameworks that convert skeptical visitors.",
+      "categorySlug": "copywriting",
+      "categoryLabel": "Copywriting",
+      "datePublished": "2026-02-16",
+      "dateModified": "2026-02-16",
+      "url": "https://cromastermind.com/articles/purchase-anxiety"
+    },
+    {
+      "slug": "value-propositions-beat-claims",
+      "title": "Why Specific Numbers Beat Vague Claims by 73%",
+      "metaDescription": "Controlled tests prove specific value propositions convert 73% better than vague claims. Learn how precise metrics and timeframes build credibility that sells.",
+      "categorySlug": "copywriting",
+      "categoryLabel": "Copywriting",
+      "datePublished": "2026-02-14",
+      "dateModified": "2026-02-14",
+      "url": "https://cromastermind.com/articles/value-propositions-beat-claims"
+    },
+    {
+      "slug": "high-cnverting-cta-button-copy",
+      "title": "7 CTA Button Formulas Beyond Click Here",
+      "metaDescription": "CTA button copy makes or breaks conversions. Data from 89 A/B tests reveals which formulas work for different offers, from first-person to value-driven CTAs.",
+      "categorySlug": "copywriting",
+      "categoryLabel": "Copywriting",
+      "datePublished": "2026-02-12",
+      "dateModified": "2026-02-12",
+      "url": "https://cromastermind.com/articles/high-cnverting-cta-button-copy"
+    },
+    {
+      "slug": "copywriting-for-buyer-objections",
+      "title": "How to Structure Copy Around Buyer Objections",
+      "metaDescription": "Learn objection handling copy techniques by mining support tickets and sales calls, then structuring your page to preempt concerns in order of frequency.",
+      "categorySlug": "copywriting",
+      "categoryLabel": "Copywriting",
+      "datePublished": "2026-02-11",
+      "dateModified": "2026-02-11",
+      "url": "https://cromastermind.com/articles/copywriting-for-buyer-objections"
+    },
+    {
+      "slug": "curiosity-headlines-hurt-conversion-rates",
+      "title": "When Curiosity Headlines Kill Conversion Rates",
+      "metaDescription": "Headline clarity testing reveals when clever or mysterious headlines hurt conversions. Learn the thresholds based on traffic source and awareness stage.",
+      "categorySlug": "copywriting",
+      "categoryLabel": "Copywriting",
+      "datePublished": "2026-02-09",
+      "dateModified": "2026-02-09",
+      "url": "https://cromastermind.com/articles/curiosity-headlines-hurt-conversion-rates"
+    },
+    {
+      "slug": "rage-click-analysis",
+      "title": "What Rage Clicks Tell You About UX Friction Points",
+      "metaDescription": "Rage click analysis reveals where users experience broken expectations. Learn to identify click patterns, diagnose root causes, and prioritize fixes that reduce friction.",
+      "categorySlug": "user-experience-ux",
+      "categoryLabel": "User Experience (UX)",
+      "datePublished": "2026-02-07",
+      "dateModified": "2026-02-07",
+      "url": "https://cromastermind.com/articles/rage-click-analysis"
+    },
+    {
+      "slug": "optimize-cognitive-load",
+      "title": "How to Audit Pages for Cognitive Load Issues",
+      "metaDescription": "Learn cognitive load optimization with a practical scoring system. Audit choice architecture, information density, and visual complexity to reduce friction.",
+      "categorySlug": "user-experience-ux",
+      "categoryLabel": "User Experience (UX)",
+      "datePublished": "2026-02-05",
+      "dateModified": "2026-02-05",
+      "url": "https://cromastermind.com/articles/optimize-cognitive-load"
+    },
+    {
+      "slug": "scroll-depth-optimization",
+      "title": "Why 40% Scroll Depth Is Your Real Conversion Barrier",
+      "metaDescription": "Most visitors abandon pages at 40% scroll depth. Learn how to diagnose dropout zones with cohort analysis and fix the content causing conversion barriers.",
+      "categorySlug": "user-experience-ux",
+      "categoryLabel": "User Experience (UX)",
+      "datePublished": "2026-02-04",
+      "dateModified": "2026-02-04",
+      "url": "https://cromastermind.com/articles/scroll-depth-optimization"
+    },
+    {
+      "slug": "progressive-disclosure-patterns",
+      "title": "When Progressive Disclosure Increases Conversions",
+      "metaDescription": "Progressive disclosure patterns boost conversions in specific scenarios. Learn when hiding complexity behind accordions or multi-step flows outperforms single-page layouts.",
+      "categorySlug": "user-experience-ux",
+      "categoryLabel": "User Experience (UX)",
+      "datePublished": "2026-02-02",
+      "dateModified": "2026-02-02",
+      "url": "https://cromastermind.com/articles/progressive-disclosure-patterns"
+    },
+    {
+      "slug": "gestalt-principles-for-user-experience",
+      "title": "Apply Gestalt Principles to Guide Visitor Attention",
+      "metaDescription": "Learn how gestalt principles design patterns like proximity, similarity, and continuity create visual hierarchy that directs visitors toward your conversion elements.",
+      "categorySlug": "user-experience-ux",
+      "categoryLabel": "User Experience (UX)",
+      "datePublished": "2026-01-31",
+      "dateModified": "2026-01-31",
+      "url": "https://cromastermind.com/articles/gestalt-principles-for-user-experience"
+    },
+    {
+      "slug": "segment-analysis-testing",
+      "title": "How to Find Hidden Winners in Segment Analysis",
+      "metaDescription": "Segment analysis testing reveals winning variations hiding in losing tests. Learn to spot Simpson's Paradox and find winners by device, traffic source, and user type.",
+      "categorySlug": "data-analysis",
+      "categoryLabel": "Data analysis",
+      "datePublished": "2026-01-29",
+      "dateModified": "2026-01-29",
+      "url": "https://cromastermind.com/articles/segment-analysis-testing"
+    },
+    {
+      "slug": "website-attribution-models-for-ecommerce",
+      "title": "Why Last-Click Attribution Hides Your Best Channels",
+      "metaDescription": "Compare five attribution models using funnel data to see which traffic sources deserve more credit. Last-click attribution blinds you to your best channels.",
+      "categorySlug": "data-analysis",
+      "categoryLabel": "Data analysis",
+      "datePublished": "2026-01-28",
+      "dateModified": "2026-01-28",
+      "url": "https://cromastermind.com/articles/website-attribution-models-for-ecommerce"
+    },
+    {
+      "slug": "cohort-retention-analysis",
+      "title": "Build Cohort Analysis to Predict LTV Impact",
+      "metaDescription": "Learn cohort retention analysis to connect landing page changes to 90-day customer value. Move beyond conversions and measure what actually matters to revenue.",
+      "categorySlug": "data-analysis",
+      "categoryLabel": "Data analysis",
+      "datePublished": "2026-01-26",
+      "dateModified": "2026-01-26",
+      "url": "https://cromastermind.com/articles/cohort-retention-analysis"
+    },
+    {
+      "slug": "calculate-statistical-power",
+      "title": "Calculate Statistical Power to Avoid False Negatives",
+      "metaDescription": "Learn statistical power calculation to prevent false negatives in A/B tests. Stop killing winning variations due to underpowered experiments.",
+      "categorySlug": "data-analysis",
+      "categoryLabel": "Data analysis",
+      "datePublished": "2026-01-24",
+      "dateModified": "2026-01-24",
+      "url": "https://cromastermind.com/articles/calculate-statistical-power"
+    },
+    {
+      "slug": "funnel-dropout-analysis",
+      "title": "Visualize Funnel Dropoff to Prioritize Tests",
+      "metaDescription": "Learn funnel dropout analysis techniques that calculate opportunity value at each step. Prioritize tests where improvements generate the highest revenue impact.",
+      "categorySlug": "data-analysis",
+      "categoryLabel": "Data analysis",
+      "datePublished": "2026-01-22",
+      "dateModified": "2026-01-22",
+      "url": "https://cromastermind.com/articles/funnel-dropout-analysis"
+    }
+  ],
+  "categories": [
+    {
+      "slug": "advanced-split-testing",
+      "label": "Advanced Split Testing",
+      "url": "https://cromastermind.com/advanced-split-testing"
+    },
+    {
+      "slug": "landing-page-mastery",
+      "label": "Landing Page Mastery",
+      "url": "https://cromastermind.com/landing-page-mastery"
+    },
+    {
+      "slug": "copywriting",
+      "label": "Copywriting",
+      "url": "https://cromastermind.com/copywriting"
+    },
+    {
+      "slug": "user-experience-ux",
+      "label": "User Experience (UX)",
+      "url": "https://cromastermind.com/user-experience-ux"
+    },
+    {
+      "slug": "data-analysis",
+      "label": "Data analysis",
+      "url": "https://cromastermind.com/data-analysis"
+    }
+  ],
+  "_instructions": [
+    "This file is a reference for all SEO metadata in the generated site.",
+    "To update SEO, edit the articles.ts file and regenerate."
+  ]
+}
