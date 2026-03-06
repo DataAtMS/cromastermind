@@ -57,10 +57,10 @@ export const articles: Article[] = [
     categorySlug: "advanced-split-testing",
     metaDescription: "Sequential testing bias creates false positives in A/B tests. Learn why 95% confidence misleads CROs and how early stopping inflates winner rates by 30% or more.",
     excerpt: "That 95% confidence level you hit on day four? It might be a statistical mirage. Sequential testing bias is why most CRO teams declare winners that aren't.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/why-sequential-a-b-tests-give-you-false-winners-1772700495522.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/why-sequential-a-b-tests-give-you-false-winners-1772807471806.png",
     altText: "Split screen showing two conversion rate graphs diverging over time with one line crossing a significance threshold early, dark analytics dashboard aesthetic",
     datePublished: "2026-03-05",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Why Sequential A/B Tests Give You False Winners
 
 You launched a test on Monday. By Thursday, your testing tool shows a 97% confidence level. The variant is crushing the control. Every instinct tells you to call it, ship the winner, and move on to the next test. So you do.
@@ -132,7 +132,7 @@ Let me share a pattern I have seen across dozens of CRO programs.
 
 Team A runs 50 tests per year. They check results daily and stop tests as soon as they hit 95% significance. They report a 35% win rate. Sounds great.
 
-Team B runs 50 tests per year. They pre-calculate sample sizes using a [minimum detectable effect calculation](/articles/minimum-detectable-effect) and run every test to completion regardless of interim results. They report a 22% win rate.
+Team B runs 50 tests per year. They pre-calculate sample sizes using a [minimum detectable effect calculation](/articles/calculate-minimum-detectable-effect-before-testing) and run every test to completion regardless of interim results. They report a 22% win rate.
 
 Which team is actually producing more value?
 
@@ -187,7 +187,7 @@ Neither option is convenient. Both protect you from shipping fake winners.
 
 Sequential testing bias interacts with other testing errors in dangerous ways.
 
-[Sample ratio mismatch](/articles/sample-ratio-test-data) occurs when traffic splits between variants deviate from your intended allocation. If you set a 50/50 split but observe 52/48, something is wrong with your test setup. Bots, caching issues, or implementation bugs can cause this.
+[Sample ratio mismatch](/articles/how-to-detect-sample-ratio-mismatch-in-split-tests) occurs when traffic splits between variants deviate from your intended allocation. If you set a 50/50 split but observe 52/48, something is wrong with your test setup. Bots, caching issues, or implementation bugs can cause this.
 
 Here is why it matters for sequential testing: sample ratio mismatch often appears early in a test and may self-correct over time. If you stop early based on false significance, you also freeze in place whatever sample ratio issues existed at that moment. The combination produces results that are wrong in multiple ways.
 
@@ -220,7 +220,7 @@ This framework requires discipline. You will feel the urge to peek. You will won
 
 ## When Multi-Armed Bandits Offer an Alternative
 
-Some CRO teams have moved toward [multi-armed bandit approaches](/articles/multi-armed-bandit-testing) specifically because they struggle with sequential testing discipline.
+Some CRO teams have moved toward [multi-armed bandit approaches](/articles/when-multi-armed-bandits-beat-traditional-ab-tests) specifically because they struggle with sequential testing discipline.
 
 Bandits allocate traffic dynamically based on observed performance. They optimize for regret minimization rather than hypothesis testing. You never "call" a winner in the traditional sense.
 
@@ -270,10 +270,10 @@ If you want guidance on building a testing program that avoids these traps, [Dyl
     categorySlug: "advanced-split-testing",
     metaDescription: "Sample ratio mismatch corrupts split test results silently. Learn the chi-square test method, a calculator template, and red flags from real broken tests.",
     excerpt: "Your A/B test shows a winner, but the traffic split is off by 3%. That small imbalance can invalidate everything. Here's how to catch it before you ship bad decisions.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-detect-sample-ratio-mismatch-in-split-tests-1772700504234.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-detect-sample-ratio-mismatch-in-split-tests-1772807495563.png",
     altText: "A laptop screen displaying a split test dashboard with uneven bar charts showing traffic allocation imbalance, dark studio lighting with analytical charts glowing",
     datePublished: "2026-03-04",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# How to Detect Sample Ratio Mismatch in Split Tests
 
 You ran the test for three weeks. The numbers look clean. Variant B shows a 12% lift with 95% confidence. Your team is ready to ship. But buried in the data is a problem nobody noticed: the traffic split is 48/52 instead of 50/50. That 4% imbalance might seem trivial. It's not. It means something is fundamentally broken in your test setup, and the "winner" you're about to launch might be a statistical ghost.
@@ -452,13 +452,13 @@ Detection is good. Prevention is better. Build these checks into your experiment
 2. Document SRM results in your test report, even when the test passes
 3. If SRM is detected, document the root cause investigation and resolution
 
-Learning to [calculate minimum detectable effect before testing](/articles/minimum-detectable-effect) helps you design tests with appropriate sample sizes, which makes SRM easier to detect since you'll have enough data for the chi-square test to be sensitive.
+Learning to [calculate minimum detectable effect before testing](/articles/calculate-minimum-detectable-effect-before-testing) helps you design tests with appropriate sample sizes, which makes SRM easier to detect since you'll have enough data for the chi-square test to be sensitive.
 
 ## SRM in Multi-Variant and Multi-Armed Bandit Tests
 
 The chi-square test extends naturally to tests with more than two variants. If you have three variants with a 33/33/34 expected split, use 2 degrees of freedom in your chi-square calculation.
 
-Multi-armed bandit tests present a unique challenge. Since bandits deliberately shift traffic toward better-performing variants, the observed ratio will differ from the initial allocation. This isn't SRM; it's the algorithm working as intended. For bandits, you need to compare the observed ratio to the ratio the algorithm should have produced given the observed performance data, not to the initial allocation. Understanding [when multi-armed bandits beat traditional A/B tests](/articles/multi-armed-bandit-testing) helps you choose the right method for your context and set appropriate SRM expectations.
+Multi-armed bandit tests present a unique challenge. Since bandits deliberately shift traffic toward better-performing variants, the observed ratio will differ from the initial allocation. This isn't SRM; it's the algorithm working as intended. For bandits, you need to compare the observed ratio to the ratio the algorithm should have produced given the observed performance data, not to the initial allocation. Understanding [when multi-armed bandits beat traditional A/B tests](/articles/when-multi-armed-bandits-beat-traditional-ab-tests) helps you choose the right method for your context and set appropriate SRM expectations.
 
 ## Tools and Resources for SRM Detection
 
@@ -490,10 +490,10 @@ If you want to build experimentation programs that catch these issues systematic
     categorySlug: "advanced-split-testing",
     metaDescription: "Learn when multi armed bandit testing outperforms fixed-horizon A/B tests. Get a decision framework based on traffic, opportunity cost, and Thompson Sampling implementation.",
     excerpt: "Not every test needs a fixed sample size. Multi-armed bandits shift traffic to winners in real time. Here's when that approach makes sense and when it backfires.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/when-multi-armed-bandits-beat-traditional-a-b-tests-1772700510986.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/when-multi-armed-bandits-beat-traditional-a-b-tests-1772807541427.png",
     altText: "Split screen showing statistical charts and allocation bars shifting dynamically on a dark analytics dashboard, cinematic lighting",
     datePublished: "2026-03-02",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# When Multi-Armed Bandits Beat Traditional A/B Tests
 
 You have been running A/B tests for months. Each one takes three weeks to reach significance, and half the time the winner is only marginally better than the control. Meanwhile, you watch thousands of visitors land on the losing variant every day, converting at a lower rate than they could be. It feels wasteful. It is wasteful.
@@ -611,7 +611,7 @@ Running bandits on everything creates a knowledge gap. You end up with a site fu
 
 Bandits struggle to distinguish between variants with similar conversion rates. If your true lift is 5%, a bandit might never confidently identify the winner because both variants perform similarly enough that allocation stays relatively balanced.
 
-Traditional tests, with proper [minimum detectable effect calculations](/articles/minimum-detectable-effect), are designed to detect these smaller effects reliably.
+Traditional tests, with proper [minimum detectable effect calculations](/articles/calculate-minimum-detectable-effect-before-testing), are designed to detect these smaller effects reliably.
 
 ## Decision Framework: Bandit or Traditional?
 
@@ -703,7 +703,7 @@ Mitigation: Run bandits for at least one full business cycle (typically 7 days) 
 
 ### 2. Sample Ratio Mismatch Masking
 
-[Sample ratio mismatch](/articles/sample-ratio-test-data) is a critical diagnostic in traditional testing. If your 50/50 split comes out 52/48, something is wrong with your implementation.
+[Sample ratio mismatch](/articles/how-to-detect-sample-ratio-mismatch-in-split-tests) is a critical diagnostic in traditional testing. If your 50/50 split comes out 52/48, something is wrong with your implementation.
 
 Bandits intentionally produce unequal allocation, which masks technical problems. A bandit that should be at 70/30 but is actually at 65/35 due to a bug is hard to detect.
 
@@ -711,7 +711,7 @@ Mitigation: Monitor allocation rates against expected allocation from your algor
 
 ### 3. Sequential Peeking Bias
 
-Bandits update continuously, which can look like [sequential peeking](/articles/sample-ratio-test-data) on steroids. Early random variance can lock in a "winner" before enough data accumulates.
+Bandits update continuously, which can look like [sequential peeking](/articles/why-sequential-ab-tests-give-you-false-winners) on steroids. Early random variance can lock in a "winner" before enough data accumulates.
 
 This is less severe with Thompson Sampling than Epsilon-Greedy (because uncertainty keeps exploration alive), but it still happens with very low traffic.
 
@@ -769,10 +769,10 @@ If you want guidance on structuring a testing program that uses both approaches 
     categorySlug: "advanced-split-testing",
     metaDescription: "Interaction effects testing reveals why winning variations tank site-wide conversion. Learn detection methods before deploying changes that kill your numbers.",
     excerpt: "Your A/B test winner on one page might be sabotaging conversions elsewhere. Here's how to detect cross-page interaction effects before they damage your bottom line.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-test-for-interaction-effects-across-pages-1772700517524.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-test-for-interaction-effects-across-pages-1772807549973.png",
     altText: "Split screen showing two website pages connected by data flow lines with conflicting upward and downward arrows indicating interaction effects, dark analytics dashboard aesthetic",
     datePublished: "2026-02-28",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# How to Test for Interaction Effects Across Pages
 
 You ran a flawless A/B test on your product page. Statistical significance hit. The variant lifted add-to-cart rates by 12%. You deployed it site-wide, popped champagne, and watched your conversion rate drop over the next two weeks. Sound familiar?
@@ -801,7 +801,7 @@ The problem is threefold:
 
 **Third, testing windows rarely overlap.** You tested the product page in January. You tested the checkout page in March. You never saw them interact because they were never live simultaneously during a test period. The interaction effect only appeared when both deployed together in production.
 
-This is why experienced CRO practitioners treat [sequential A/B tests with skepticism](/articles/sample-ratio-test-data). Each isolated win might be accurate. The sum of those wins rarely equals expected total impact.
+This is why experienced CRO practitioners treat [sequential A/B tests with skepticism](/articles/why-sequential-ab-tests-give-you-false-winners). Each isolated win might be accurate. The sum of those wins rarely equals expected total impact.
 
 ## The Four Types of Cross-Page Interaction Effects
 
@@ -918,7 +918,7 @@ The interaction: Users who responded to the casual tone experience whiplash when
 
 The solution: Audit all test winners for voice and tone consistency. The brand should sound like the same entity across every page.
 
-This type of messaging alignment issue is one reason [where to place social proof](/articles/social-proof-placement) matters as much as what social proof you show. Consistency in placement builds pattern recognition. Inconsistency creates friction.
+This type of messaging alignment issue is one reason [where to place social proof](/articles/where-to-place-social-proof-for-maximum-impact) matters as much as what social proof you show. Consistency in placement builds pattern recognition. Inconsistency creates friction.
 
 ## Tools and Frameworks for Interaction Testing
 
@@ -932,7 +932,7 @@ Most A/B testing tools don't natively support interaction effect detection. You 
 
 The key is tracking not just which variant a user saw on one page, but which variants they saw across their entire session. This requires session-level experiment assignment tracking that persists across page views.
 
-Validating your test data integrity is equally important. If your tracking has issues, your interaction analysis will be meaningless. That's why understanding how to [detect sample ratio mismatch](/articles/sample-ratio-test-data) is a prerequisite to interaction effect analysis.
+Validating your test data integrity is equally important. If your tracking has issues, your interaction analysis will be meaningless. That's why understanding how to [detect sample ratio mismatch](/articles/how-to-detect-sample-ratio-mismatch-in-split-tests) is a prerequisite to interaction effect analysis.
 
 ## When to Ignore Interaction Effects
 
@@ -971,10 +971,10 @@ If you want guidance from someone who has navigated these challenges across bill
     categorySlug: "advanced-split-testing",
     metaDescription: "Learn how to calculate minimum detectable effect before running A/B tests. Prevent wasted experiments on changes too subtle for your traffic to measure.",
     excerpt: "Most A/B tests fail before they launch. Calculate your minimum detectable effect first, or risk spending weeks chasing lifts your sample size can never prove.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/calculate-minimum-detectable-effect-before-testing-1772700527057.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/calculate-minimum-detectable-effect-before-testing-1772807564169.png",
     altText: "Calculator and statistical charts on a dark desk showing power analysis formulas with conversion rate metrics on a monitor screen, moody editorial lighting",
     datePublished: "2026-02-26",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Calculate Minimum Detectable Effect Before Testing
 
 You spent three weeks building a test variant. The design team nailed the new hero section. Development implemented it without bugs. You launched with confidence, expecting a 2% lift in conversions. Four weeks later, your testing tool shows a 1.8% improvement with 72% statistical significance. Inconclusive. Wasted time. Now what?
@@ -1085,7 +1085,7 @@ More time equals more traffic equals lower MDE. If two weeks gives you 10,000 vi
 
 **Option 2: Test a more impactful change**
 
-Small tweaks produce small lifts. If your MDE is 15%, stop testing button colors and start testing value propositions. [Where to place social proof for maximum impact](/articles/social-proof-placement) often produces larger measurable effects than micro-copy changes because it fundamentally alters the trust equation.
+Small tweaks produce small lifts. If your MDE is 15%, stop testing button colors and start testing value propositions. [Where to place social proof for maximum impact](/articles/where-to-place-social-proof-for-maximum-impact) often produces larger measurable effects than micro-copy changes because it fundamentally alters the trust equation.
 
 **Option 3: Test earlier in the funnel**
 
@@ -1103,7 +1103,7 @@ Reducing your confidence threshold from 95% to 90% or your power from 80% to 70%
 
 Some teams try to sidestep MDE constraints by peeking at results early and stopping tests when they see significance. This approach inflates false positive rates dramatically. A test designed for 95% confidence that gets checked daily can have an actual false positive rate above 30%.
 
-[Why sequential A/B tests give you false winners](/articles/sample-ratio-test-data) explains the statistical mechanics behind this problem. The fix is either to precommit to a fixed sample size and test duration, or to use sequential testing methods (like SPRT or group sequential designs) that adjust significance thresholds for multiple looks.
+[Why sequential A/B tests give you false winners](/articles/why-sequential-ab-tests-give-you-false-winners) explains the statistical mechanics behind this problem. The fix is either to precommit to a fixed sample size and test duration, or to use sequential testing methods (like SPRT or group sequential designs) that adjust significance thresholds for multiple looks.
 
 Neither approach changes the MDE. You still cannot detect effects smaller than your test is powered for. Sequential methods just let you stop early when effects are larger than expected, not when they are smaller.
 
@@ -1171,7 +1171,7 @@ The discipline of pre-test MDE calculation is not about running more tests. It i
 
 ## Sample Ratio Mismatch: A Related Concern
 
-Even with proper MDE planning, tests can fail due to implementation errors. [How to detect sample ratio mismatch in split tests](/articles/sample-ratio-test-data) covers a common failure mode: when traffic split does not match your intended allocation.
+Even with proper MDE planning, tests can fail due to implementation errors. [How to detect sample ratio mismatch in split tests](/articles/how-to-detect-sample-ratio-mismatch-in-split-tests) covers a common failure mode: when traffic split does not match your intended allocation.
 
 A test designed for 50/50 traffic split that actually runs 55/45 has compromised results. The MDE calculation assumed equal sample sizes. Unequal splits reduce effective power and can introduce selection bias if the mismatch stems from technical issues (like caching that serves one variant more than another).
 
@@ -1215,10 +1215,10 @@ If you want guidance from someone who has optimized billions of dollars in conve
     categorySlug: "landing-page-mastery",
     metaDescription: "These 5 hero section formulas convert cold traffic by matching message to awareness level. Based on 200+ landing page teardowns and real conversion data.",
     excerpt: "Cold traffic bounces fast when your hero section misses the mark. Here are 5 proven formulas that match your message to visitor awareness level.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/5-hero-section-formulas-that-convert-cold-traffic-1772700535502.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/5-hero-section-formulas-that-convert-cold-traffic-1772807577843.png",
     altText: "Split-screen comparison of two landing page hero sections on a monitor with conversion rate metrics floating above, dark studio lighting with blue accent glow",
     datePublished: "2026-02-25",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# 5 Hero Section Formulas That Convert Cold Traffic
 
 You spent real money getting a stranger to click your ad. Now they're on your page, and you have maybe three seconds before they decide you're not worth their time. That's not pessimism. That's the reality of cold traffic.
@@ -1233,7 +1233,7 @@ Eugene Schwartz defined five stages of customer awareness in his 1966 book *Brea
 
 Cold traffic sits at the bottom of that awareness scale. They've never heard of you. They might not even know they have a problem you can solve. Showing them a product-focused hero section is like walking up to a stranger at a party and immediately pitching your business.
 
-The data backs this up. A [study by Nielsen Norman Group](https://www.nngroup.com/articles/gestalt-principles-for-user-experience/) found that users form an opinion about a page within 10 seconds, and most leave within 20 seconds if they don't find what they're looking for. For cold traffic, that window is even shorter because they have no brand loyalty keeping them on the page.
+The data backs this up. A [study by Nielsen Norman Group](https://www.nngroup.com/articles/how-long-do-users-stay-on-web-pages/) found that users form an opinion about a page within 10 seconds, and most leave within 20 seconds if they don't find what they're looking for. For cold traffic, that window is even shorter because they have no brand loyalty keeping them on the page.
 
 Warm and hot traffic convert on brand recognition and existing desire. Cold traffic converts on clarity and relevance. Your hero section formula needs to account for this.
 
@@ -1286,7 +1286,7 @@ A conversion rate optimization agency ran this headline: "Your A/B tests are pro
 
 This approach is risky. If your contrarian claim doesn't land, visitors feel alienated. But when it works, it cuts through ad fatigue and pattern interrupts the scroll reflex.
 
-For more on why sequential testing is problematic, read our breakdown on [why sequential A/B tests give you false winners](/articles/sample-ratio-test-data). The statistical foundation for this claim makes the contrarian hook defensible, not just provocative.
+For more on why sequential testing is problematic, read our breakdown on [why sequential A/B tests give you false winners](/articles/why-sequential-ab-tests-give-you-false-winners). The statistical foundation for this claim makes the contrarian hook defensible, not just provocative.
 
 ## Formula 4: The Social Proof Stack Hero
 
@@ -1305,7 +1305,7 @@ The social proof stack answers the cold visitor's trust objection before they co
 
 The placement matters. Research from the [Baymard Institute](https://baymard.com/blog/social-proof-implementation) shows that social proof positioned within the first visible viewport outperforms proof placed below the fold by a significant margin. Cold traffic doesn't scroll to look for reasons to trust you. They leave.
 
-For deeper strategy on where exactly to position these elements, check out our guide on [where to place social proof for maximum impact](/articles/social-proof-placement).
+For deeper strategy on where exactly to position these elements, check out our guide on [where to place social proof for maximum impact](/articles/where-to-place-social-proof-for-maximum-impact).
 
 ## Formula 5: The Qualifier Hero
 
@@ -1369,7 +1369,7 @@ A/B testing hero sections is high-impact work, but only if you do it correctly. 
 
 Start with the headline. It's the highest-impact element and the easiest to test. Run one headline against another with everything else held constant.
 
-Once you have a winning headline, test the subheadline. Then the CTA. Then the proof element. Sequential testing isolates variables, but be careful about the pitfalls of running tests one after another without proper statistical rigor. Our guide on [calculating minimum detectable effect before testing](/articles/minimum-detectable-effect) shows how to set up tests that give you trustworthy results.
+Once you have a winning headline, test the subheadline. Then the CTA. Then the proof element. Sequential testing isolates variables, but be careful about the pitfalls of running tests one after another without proper statistical rigor. Our guide on [calculating minimum detectable effect before testing](/articles/calculate-minimum-detectable-effect-before-testing) shows how to set up tests that give you trustworthy results.
 
 | Test Element | Expected Impact | Sample Size Needed |
 |-------------|-----------------|-------------------|
@@ -1387,7 +1387,7 @@ For cold traffic, the section immediately below your hero needs to continue the 
 
 Think of your landing page as a sequence of micro-yeses. The hero section earns the first yes. Each subsequent section needs to earn its own.
 
-Watch your scroll maps to see where cold traffic drops off. If they're leaving before reaching your offer, the hero section isn't doing its job. If they're scrolling past the hero but leaving mid-page, the problem is downstream. Our guide on [what exit intent data reveals about landing page friction](/articles/exit-intent-data-for-landing-pages) breaks down how to diagnose these issues.
+Watch your scroll maps to see where cold traffic drops off. If they're leaving before reaching your offer, the hero section isn't doing its job. If they're scrolling past the hero but leaving mid-page, the problem is downstream. Our guide on [what exit intent data reveals about landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction) breaks down how to diagnose these issues.
 
 ## Making Cold Traffic Economics Work
 
@@ -1407,10 +1407,10 @@ If you want guidance from someone who has optimized billions of dollars in CRO c
     categorySlug: "landing-page-mastery",
     metaDescription: "Form length optimization data from 47 B2B tests reveals when longer forms boost ROI despite lower submissions. See the real cost-per-qualified-lead numbers.",
     excerpt: "Short forms get more leads. Long forms get better leads. But which one actually makes you more money? The answer depends on numbers most marketers never calculate.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-form-length-affects-lead-quality-vs-quantity-1772700541768.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-form-length-affects-lead-quality-vs-quantity-1772807592681.png",
     altText: "Split screen comparison showing a short 3-field web form and a longer 8-field form on laptop screens with conversion metrics displayed, dark studio lighting with blue accent glow",
     datePublished: "2026-02-23",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# How Form Length Affects Lead Quality vs Quantity
 
 You ran a test. The short form crushed the long form. Submissions went up 40%. Your CMO celebrated. Then sales called three weeks later asking why none of these leads will pick up the phone. Sound familiar?
@@ -1487,7 +1487,7 @@ If your goal is newsletter signups or content downloads where no sales follow-up
 
 When you are buying traffic at scale from display networks or social ads, the traffic quality is already mixed. Adding form friction filters the wrong way because you are filtering a pool that was already diluted. In these cases, short forms with aggressive post-submission qualification (chatbots, email sequences with qualifying questions) perform better.
 
-Understanding [what exit intent data reveals about landing page friction](/articles/exit-intent-data-for-landing-pages) can help you diagnose whether your traffic source is the problem or your form is.
+Understanding [what exit intent data reveals about landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction) can help you diagnose whether your traffic source is the problem or your form is.
 
 ## The Fields That Actually Matter
 
@@ -1523,7 +1523,7 @@ If you run an A/B test measuring form submissions, the short form will almost al
 
 Set your test to measure qualified opportunities or sales-accepted leads. This requires tracking leads through your CRM and matching them back to their test variant. The technical work is annoying but necessary.
 
-If your testing tool cannot track downstream conversions, you will need to export cohorts and manually calculate qualified rates per variant. Building a proper measurement foundation matters more than running more tests. [Calculate minimum detectable effect before testing](/articles/minimum-detectable-effect) to make sure your sample sizes are adequate for the metric you actually care about.
+If your testing tool cannot track downstream conversions, you will need to export cohorts and manually calculate qualified rates per variant. Building a proper measurement foundation matters more than running more tests. [Calculate minimum detectable effect before testing](/articles/calculate-minimum-detectable-effect-before-testing) to make sure your sample sizes are adequate for the metric you actually care about.
 
 ### Mistake 2: Not Running Long Enough
 
@@ -1531,7 +1531,7 @@ Form submission happens fast. Qualification happens slowly.
 
 A typical B2B sales cycle is 30-90 days. If you call a test winner after 2 weeks of submissions, you have no idea which variant produces better downstream results. You need to let cohorts mature through the full sales cycle before declaring a winner.
 
-This means form length tests often need to run 60-90 days before you can confidently analyze qualified lead rates. Running [sequential tests that give you false winners](/articles/sample-ratio-test-data) is a constant risk when teams get impatient with form experiments.
+This means form length tests often need to run 60-90 days before you can confidently analyze qualified lead rates. Running [sequential tests that give you false winners](/articles/why-sequential-ab-tests-give-you-false-winners) is a constant risk when teams get impatient with form experiments.
 
 ## The Hybrid Approach: Progressive Profiling
 
@@ -1609,7 +1609,7 @@ For most B2B companies with deal sizes above \$5,000, the evidence points toward
 
 For high-volume, low-touch businesses, short forms still make sense. The key is matching form friction to your sales model.
 
-Regardless of your starting hypothesis, [where to place social proof for maximum impact](/articles/social-proof-placement) matters enormously for form completion. A longer form with strong trust signals around it will outperform a short form that feels sketchy.
+Regardless of your starting hypothesis, [where to place social proof for maximum impact](/articles/where-to-place-social-proof-for-maximum-impact) matters enormously for form completion. A longer form with strong trust signals around it will outperform a short form that feels sketchy.
 
 Stop optimizing for submissions. Start optimizing for qualified opportunities. The numbers will thank you.
 
@@ -1623,10 +1623,10 @@ If you want guidance from someone who has optimized billions in campaigns and un
     categorySlug: "landing-page-mastery",
     metaDescription: "Exit intent optimization goes beyond popups. Learn to analyze exit patterns, scroll depth at abandonment, and diagnose conversion barriers with precision data.",
     excerpt: "Most marketers use exit intent for desperate discount popups. The real value lies in what exit patterns reveal about where your landing page breaks down.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/what-exit-intent-data-reveals-about-landing-page-friction-1772700548263.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/what-exit-intent-data-reveals-about-landing-page-friction-1772807599460.png",
     altText: "Analytics dashboard showing cursor movement heatmap and exit point visualization on a landing page wireframe, dark moody studio lighting with blue accent glow",
     datePublished: "2026-02-21",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# What Exit Intent Data Reveals About Landing Page Friction
 
 Your landing page converts at 2.3%. You have tried new headlines, swapped hero images, and rewritten the CTA button six times. Nothing moves the needle. Meanwhile, 97.7% of visitors leave without taking action, and you have no idea why.
@@ -1741,7 +1741,7 @@ Instead:
 - Reduce above-the-fold clutter to one clear message
 - Accelerate page load to under 2 seconds
 
-The goal is preventing the exit, not interrupting it. Your [hero section formulas](/articles/5-hero-section-formulas) determine whether visitors give you the next 30 seconds of attention.
+The goal is preventing the exit, not interrupting it. Your [hero section formulas](/articles/5-hero-section-formulas-that-convert-cold-traffic) determine whether visitors give you the next 30 seconds of attention.
 
 ### For Credibility Gaps (Early Exit Pattern)
 
@@ -1752,7 +1752,7 @@ Interventions:
 - Add specificity to claims ("500+ companies" becomes "537 SaaS companies")
 - Include micro-credentials near the hero (as seen in, certifications, years in business)
 
-Understanding [where to place social proof for maximum impact](/articles/social-proof-placement) prevents credibility-driven exits before they happen.
+Understanding [where to place social proof for maximum impact](/articles/where-to-place-social-proof-for-maximum-impact) prevents credibility-driven exits before they happen.
 
 If you detect exit intent in this zone, a testimonial popup outperforms a discount popup. The visitor does not need a better price. They need proof you are legitimate.
 
@@ -1790,7 +1790,7 @@ Interventions:
 - Create a "save for later" option that captures their email
 - Test CTA button copy variations for clarity
 
-The relationship between [form length and lead quality](/articles/form-length-and-lead-quality) plays directly into bottom-of-page conversions. A long form at the end of a long page doubles the perceived effort.
+The relationship between [form length and lead quality](/articles/how-form-length-affects-lead-quality-vs-quantity) plays directly into bottom-of-page conversions. A long form at the end of a long page doubles the perceived effort.
 
 ## Building a Friction Diagnostic Dashboard
 
@@ -1820,7 +1820,7 @@ Common testing mistakes with exit intent:
 
 Structure your tests to measure downstream conversion, not just popup engagement. A popup with a 10% email capture rate that results in 0% email-to-customer conversion underperforms a popup with 5% capture and 20% conversion.
 
-Be aware that [sequential testing approaches can produce false winners](/articles/sample-ratio-test-data) when traffic patterns shift between test periods. Run proper simultaneous tests with adequate sample sizes.
+Be aware that [sequential testing approaches can produce false winners](/articles/why-sequential-ab-tests-give-you-false-winners) when traffic patterns shift between test periods. Run proper simultaneous tests with adequate sample sizes.
 
 ## The Exit Intent Stack: Data Layers for Full Diagnosis
 
@@ -1868,10 +1868,10 @@ If you want to learn from someone who has optimized billions of dollars in campa
     categorySlug: "landing-page-mastery",
     metaDescription: "23 split tests reveal why logo bars fail and contextual testimonials near objection points consistently lift conversions. See the data on social proof placement.",
     excerpt: "Most social proof fails because it sits in the wrong spot. Data from 23 split tests shows why positioning near objection points beats logo bars every time.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/where-to-place-social-proof-for-maximum-impact-1772700555887.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/where-to-place-social-proof-for-maximum-impact-1772807613774.png",
     altText: "A laptop screen displaying a landing page wireframe with highlighted testimonial placements near pricing section, dark desk background with warm studio lighting",
     datePublished: "2026-02-19",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Where to Place Social Proof for Maximum Impact
 
 You've collected glowing testimonials, impressive client logos, and maybe even a few case study stats. You drop them into a neat row near the top of your landing page. Traffic keeps bouncing. Sound familiar?
@@ -1916,7 +1916,7 @@ Why do logo bars underperform? Three reasons emerged from post-test user intervi
 
 The tests that produced the largest conversion lifts shared a structural approach I started calling the "objection map." Before designing where social proof goes, you identify where objections live.
 
-Every landing page has predictable friction points. The exit intent data from scroll maps and session recordings reveals them consistently. According to research published in the [Nielsen Norman Group's conversion optimization guidelines](https://www.nngroup.com/articles/form-length-and-lead-quality/), users develop objections at specific predictable moments: when they first encounter the price, when they're asked for personal information, and when they're deciding whether the product works for their specific situation.
+Every landing page has predictable friction points. The exit intent data from scroll maps and session recordings reveals them consistently. According to research published in the [Nielsen Norman Group's conversion optimization guidelines](https://www.nngroup.com/articles/form-design-placeholders/), users develop objections at specific predictable moments: when they first encounter the price, when they're asked for personal information, and when they're deciding whether the product works for their specific situation.
 
 Contextual social proof answers objections at the moment they arise.
 
@@ -1928,7 +1928,7 @@ Here's how to build an objection map:
 
 **Step 3: Place testimonials that address each objection directly adjacent to that friction point.** A testimonial about ROI goes next to pricing. A testimonial about easy setup goes next to the feature list. A testimonial from someone in the visitor's industry goes near the hero.
 
-This is where [exit intent data reveals landing page friction](/articles/exit-intent-data-for-landing-pages) becomes invaluable. Exit surveys and scroll behavior tell you exactly which objection is causing the bleed.
+This is where [exit intent data reveals landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction) becomes invaluable. Exit surveys and scroll behavior tell you exactly which objection is causing the bleed.
 
 ## The 14 Positioning Tests: Contextual Proof Results
 
@@ -2022,7 +2022,7 @@ The implication for page structure is clear: lead with your strongest authority 
 Here's a practical framework for placing social proof on your landing pages:
 
 **1. Audit your existing page for objection points.**
-Use scroll maps, click maps, and exit intent data. Look for drop-off zones. These are your friction points. If you're running [sequential A/B tests](/articles/sample-ratio-test-data), make sure your baseline measurement is clean before attributing drop-off to specific page sections.
+Use scroll maps, click maps, and exit intent data. Look for drop-off zones. These are your friction points. If you're running [sequential A/B tests](/articles/why-sequential-ab-tests-give-you-false-winners), make sure your baseline measurement is clean before attributing drop-off to specific page sections.
 
 **2. Match testimonials to objections.**
 Create a simple matrix: Objection | Testimonial That Answers It | Current Placement | Recommended Placement.
@@ -2097,10 +2097,10 @@ If you want expert guidance on placing social proof and optimizing your landing 
     categorySlug: "landing-page-mastery",
     metaDescription: "Every 100ms of mobile landing page speed loss cuts conversions by 1.1%. Learn the technical fixes that actually move the needle and hit the 2 second benchmark.",
     excerpt: "Mobile visitors abandon pages that load slowly. Here's the data on exactly how much each 100ms costs you, and the technical fixes that deliver the biggest speed gains.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/mobile-landing-page-speed-the-2-second-benchmark-1772700564583.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/mobile-landing-page-speed-the-2-second-benchmark-1772807622640.png",
     altText: "Smartphone displaying a landing page with a loading progress bar, dark studio background with dramatic side lighting emphasizing urgency and speed",
     datePublished: "2026-02-18",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Mobile Landing Page Speed: The 2 Second Benchmark
 
 Your mobile landing page loads in 4.2 seconds. You think that's fine. Meanwhile, 53% of your visitors have already left, and the ones who stayed are 42% less likely to convert than they would be on a 2 second page. That gap between "fine" and "fast" is costing you more than you realize.
@@ -2212,7 +2212,7 @@ Here's where speed optimization intersects with [landing page mastery](/landing-
 
 A heavier control page will convert worse than a lighter variant, not because the variant's design is better, but because it loads faster. If you don't control for speed, you're testing two variables at once.
 
-This connects directly to [why sequential A/B tests give you false winners](/articles/sample-ratio-test-data). Confounding variables like speed can masquerade as treatment effects, leading you to declare a winner that isn't actually better. It's just faster.
+This connects directly to [why sequential A/B tests give you false winners](/articles/why-sequential-ab-tests-give-you-false-winners). Confounding variables like speed can masquerade as treatment effects, leading you to declare a winner that isn't actually better. It's just faster.
 
 Before you test design changes, ensure both variants have equivalent load times. Measure and log the LCP of each variant. If one variant is consistently 300ms faster, that's your likely explanation for any conversion lift, not the new headline or button color.
 
@@ -2258,7 +2258,7 @@ The "Do first" items can often be implemented in a single sprint and deliver 50-
 
 ## Exit Intent and Speed: The Hidden Connection
 
-Slow pages don't just lose visitors on initial load. They also change behavior throughout the session. [Exit intent data reveals friction](/articles/exit-intent-data-for-landing-pages) that you might attribute to content problems when the real cause is latency.
+Slow pages don't just lose visitors on initial load. They also change behavior throughout the session. [Exit intent data reveals friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction) that you might attribute to content problems when the real cause is latency.
 
 Visitors who experienced a slow initial load are more likely to abandon forms mid-completion. They're more likely to exit on scroll rather than on click. They're less likely to engage with interactive elements.
 
@@ -2290,10 +2290,10 @@ If you want guidance from someone who's optimized billions of dollars in CRO cam
     categorySlug: "copywriting",
     metaDescription: "Learn to reduce purchase anxiety with six proven linguistic patterns that address buyer hesitation. Specific copy frameworks that convert skeptical visitors.",
     excerpt: "Your visitors want to buy. Their brains are screaming at them to stop. Here's how to write copy that calms the alarm bells without sounding desperate.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-write-copy-that-reduces-purchase-anxiety-1772700580252.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-write-copy-that-reduces-purchase-anxiety-1772807629670.png",
     altText: "Close-up of a laptop screen showing an ecommerce checkout page with trust signals and guarantee badges, soft studio lighting on a minimalist desk",
     datePublished: "2026-02-16",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# How to Write Copy That Reduces Purchase Anxiety
 
 Your product page looks great. The price is right. The visitor has added to cart three times today. And yet, they keep closing the tab without buying. You know this because your cart abandonment data tells the story of near-misses that never convert.
@@ -2402,7 +2402,7 @@ Good: "This is for the person who's tired of generic advice that works for every
 
 Tribe identification creates an in-group. The visitor stops worrying about external judgment because you have defined the relevant peer group as people exactly like them.
 
-Understanding how visitors experience your page matters here. Examining [what exit intent data reveals about landing page friction](/articles/exit-intent-data-for-landing-pages) can show you the exact moments when social judgment anxiety peaks.
+Understanding how visitors experience your page matters here. Examining [what exit intent data reveals about landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction) can show you the exact moments when social judgment anxiety peaks.
 
 ## Implementation Doubt: The Fear of Failure After Purchase
 
@@ -2452,7 +2452,7 @@ Standard urgency tactics (countdown timers, "only 3 left!") work, but they feel 
 
 This reframing works because humans respond more strongly to loss than gain. "You could have \$500 more" is less motivating than "You're losing \$500 every month."
 
-For products where urgency is genuine, [testing for interaction effects across pages](/articles/page-level-interaction-effects-testing) can reveal how urgency messaging on your product page interacts with checkout page copy.
+For products where urgency is genuine, [testing for interaction effects across pages](/articles/how-to-test-for-interaction-effects-across-pages) can reveal how urgency messaging on your product page interacts with checkout page copy.
 
 ## Identity Conflict: The "Is This Really Me?" Question
 
@@ -2513,7 +2513,7 @@ A rough mapping:
 - **Near add-to-cart:** Financial risk, timing hesitation
 - **Checkout page:** Financial risk (reinforcement), quality uncertainty (reinforcement)
 
-Your [hero section](/articles/5-hero-section-formulas) handles the first impression. It should address identity conflict and quality uncertainty immediately, before the visitor decides whether to scroll.
+Your [hero section](/articles/5-hero-section-formulas-that-convert-cold-traffic) handles the first impression. It should address identity conflict and quality uncertainty immediately, before the visitor decides whether to scroll.
 
 ## What Not to Do: The Defensive Spiral
 
@@ -2533,7 +2533,7 @@ Copy changes are testable. But the standard A/B testing approach has a failure m
 
 Anxiety-reducing copy might not increase clicks on the add-to-cart button. It increases completion of the entire purchase flow. If you are measuring button clicks and not checkout completions, you will miss the effect.
 
-You also need to watch for [sample ratio mismatch in your split tests](/articles/sample-ratio-test-data). When testing copy near checkout, tracking issues can create misleading data.
+You also need to watch for [sample ratio mismatch in your split tests](/articles/how-to-detect-sample-ratio-mismatch-in-split-tests). When testing copy near checkout, tracking issues can create misleading data.
 
 Test one anxiety trigger at a time. Run until you reach statistical significance. Measure at the transaction level, not the page level.
 
@@ -2565,10 +2565,10 @@ If you want to go deeper on conversion copywriting and page optimization, [Dylan
     categorySlug: "copywriting",
     metaDescription: "Controlled tests prove specific value propositions convert 73% better than vague claims. Learn how precise metrics and timeframes build credibility that sells.",
     excerpt: "Your landing page says you help businesses 'grow faster.' So does everyone else. Here's the data on why specific numbers make visitors believe you.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/why-specific-numbers-beat-vague-claims-by-73-1772700586326.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/why-specific-numbers-beat-vague-claims-by-73-1772807645026.png",
     altText: "Split test comparison showing two landing page headlines side by side, one with vague text and one with specific percentages, dark studio lighting",
     datePublished: "2026-02-14",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Why Specific Numbers Beat Vague Claims by 73%
 
 You have spent weeks perfecting your product. The features work. The design looks sharp. Then you write "We help businesses grow faster" and wonder why nobody clicks the button. The problem is not your product. The problem is that your visitor has seen that exact claim forty-seven times today.
@@ -2581,7 +2581,7 @@ Every company claims to be faster, better, easier. These words have become so ov
 
 A specific value proposition changes this equation entirely. When you replace "Save time" with "Cut your reporting workflow from 4 hours to 23 minutes," you force the visitor's brain to engage differently. The number demands processing. The timeframe creates a mental image. The specificity signals that someone actually measured this.
 
-Research from the Content Marketing Institute found that headlines with numbers generate [36% more clicks](https://contentmarketinginstitute.com/articles/curiosity-headlines-hurt-conversion-rates/) than headlines without them. But the effect compounds when you move beyond listicles and into value propositions. The reason is simple: numbers imply measurement, and measurement implies truth.
+Research from the Content Marketing Institute found that headlines with numbers generate [36% more clicks](https://contentmarketinginstitute.com/articles/write-headlines-make-numbers-interesting/) than headlines without them. But the effect compounds when you move beyond listicles and into value propositions. The reason is simple: numbers imply measurement, and measurement implies truth.
 
 ## What the Data Shows About Specific Claims
 
@@ -2663,9 +2663,9 @@ Once you have your baseline specific claim, test variations. The elements you ca
 - The timeframe (per week vs. per month vs. first 90 days)
 - The source (customer average vs. case study vs. clinical trial)
 
-Before running these tests, make sure you [calculate minimum detectable effect](/articles/minimum-detectable-effect) so you know whether your sample size can actually reveal meaningful differences between variations.
+Before running these tests, make sure you [calculate minimum detectable effect](/articles/calculate-minimum-detectable-effect-before-testing) so you know whether your sample size can actually reveal meaningful differences between variations.
 
-A word of caution: sequential testing can produce misleading winners when you stop tests early based on preliminary results. If you are running multiple headline tests in sequence, understand [why sequential A/B tests give you false winners](/articles/sample-ratio-test-data) and adjust your methodology accordingly.
+A word of caution: sequential testing can produce misleading winners when you stop tests early based on preliminary results. If you are running multiple headline tests in sequence, understand [why sequential A/B tests give you false winners](/articles/why-sequential-ab-tests-give-you-false-winners) and adjust your methodology accordingly.
 
 ## The Specificity Spectrum
 
@@ -2697,7 +2697,7 @@ Your headline is not the only place specificity matters. The effect compounds wh
 
 **CTAs.** "Get started" versus "Start your free 14-day trial." The timeframe adds specificity even to buttons.
 
-For more on structuring your [hero section formulas that convert cold traffic](/articles/5-hero-section-formulas), the pattern is consistent: specific claims outperform vague promises at every touchpoint.
+For more on structuring your [hero section formulas that convert cold traffic](/articles/5-hero-section-formulas-that-convert-cold-traffic), the pattern is consistent: specific claims outperform vague promises at every touchpoint.
 
 ## Avoiding the Credibility Backfire
 
@@ -2742,10 +2742,10 @@ If you want guidance on building landing pages with specific, tested value propo
     categorySlug: "copywriting",
     metaDescription: "CTA button copy makes or breaks conversions. Data from 89 A/B tests reveals which formulas work for different offers, from first-person to value-driven CTAs.",
     excerpt: "Your CTA button is doing more work than you think. Here are seven formulas backed by 89 real experiments showing what actually converts.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/7-cta-button-formulas-beyond-click-here-1772700593264.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/7-cta-button-formulas-beyond-click-here-1772807653832.png",
     altText: "Close-up of a computer mouse hovering near a bright orange call-to-action button on a dark website interface, cinematic lighting",
     datePublished: "2026-02-12",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# 7 CTA Button Formulas Beyond Click Here
 
 You have spent weeks perfecting your landing page. The headline hooks. The copy builds desire. The testimonials close objections. Then a visitor gets to your button, sees "Submit," and bounces. That two-word failure just cost you a customer.
@@ -2881,7 +2881,7 @@ Each formula has a context where it excels. The table below maps offer types to 
 | Webinar/event registration | Instant Gratification ("Now") | +8% | Signals spot is secured immediately |
 | Aggressive offers | Objection Crusher ("Yes, I...") | +32% | Commitment tactic for direct-response audiences |
 
-These are averages. Your audience, your brand voice, and your funnel context will shift what works. The only way to know for certain is to test, which means understanding how to [calculate minimum detectable effect before testing](/articles/minimum-detectable-effect) so you know whether your sample size can even detect a difference.
+These are averages. Your audience, your brand voice, and your funnel context will shift what works. The only way to know for certain is to test, which means understanding how to [calculate minimum detectable effect before testing](/articles/calculate-minimum-detectable-effect-before-testing) so you know whether your sample size can even detect a difference.
 
 ## Common Mistakes That Kill CTA Performance
 
@@ -2889,7 +2889,7 @@ These are averages. Your audience, your brand voice, and your funnel context wil
 
 CTA copy does not exist in a vacuum. A button saying "Get My Free Guide" will convert differently depending on whether the page above it builds anticipation or confusion.
 
-Before testing button copy, audit the page for coherence. Does the headline promise what the button delivers? Does the supporting copy answer objections the CTA needs to overcome? If your [hero section is not converting cold traffic](/articles/5-hero-section-formulas), no CTA formula will fix it.
+Before testing button copy, audit the page for coherence. Does the headline promise what the button delivers? Does the supporting copy answer objections the CTA needs to overcome? If your [hero section is not converting cold traffic](/articles/5-hero-section-formulas-that-convert-cold-traffic), no CTA formula will fix it.
 
 ### Mistake 2: Ignoring Button Design
 
@@ -2901,7 +2901,7 @@ ButtonOptimizer's meta-analysis of 112 CTA tests found that color contrast and b
 
 Many marketers A/B test CTA copy by running version A for a week, then version B the next week, then comparing results. This method produces false winners because it confounds copy performance with time-based variation.
 
-If you want valid results, you need simultaneous randomization. For more on why this matters, read about [why sequential A/B tests give you false winners](/articles/sample-ratio-test-data).
+If you want valid results, you need simultaneous randomization. For more on why this matters, read about [why sequential A/B tests give you false winners](/articles/why-sequential-ab-tests-give-you-false-winners).
 
 ### Mistake 4: Copy That Promises, Pages That Do Not Deliver
 
@@ -2955,10 +2955,10 @@ If you want to learn from someone who has run these experiments at billion-dolla
     categorySlug: "copywriting",
     metaDescription: "Learn objection handling copy techniques by mining support tickets and sales calls, then structuring your page to preempt concerns in order of frequency.",
     excerpt: "Your prospects have questions you're not answering. Learn how to extract real objections from support data and architect page copy that addresses them before they kill the sale.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-structure-copy-around-buyer-objections-1772700603211.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-structure-copy-around-buyer-objections-1772807673741.png",
     altText: "A laptop screen showing a sales page wireframe with highlighted objection callouts and customer quote bubbles, dark desk setup with moody editorial lighting",
     datePublished: "2026-02-11",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# How to Structure Copy Around Buyer Objections
 
 You wrote what you thought was compelling copy. The benefits are clear, the offer is strong, and the price is fair. But your conversion rate tells a different story. Visitors read, scroll, hesitate, and leave.
@@ -3068,7 +3068,7 @@ Strong: "Finally, project management that works for agencies with 10+ clients."
 
 The strong version preempts the fit objection immediately. The reader knows within three seconds whether this product is built for them.
 
-For more on structuring high-converting hero sections, see our guide on [5 hero section formulas that convert cold traffic](/articles/5-hero-section-formulas).
+For more on structuring high-converting hero sections, see our guide on [5 hero section formulas that convert cold traffic](/articles/5-hero-section-formulas-that-convert-cold-traffic).
 
 ### First Content Block: Stack Proof for Objection #2
 
@@ -3135,9 +3135,9 @@ This is where many teams get it wrong. They make ten changes at once, see a lift
 
 Isolate your changes. Test the hero section copy against the original first. Then test the trust section. Then the price section.
 
-You can also use exit intent data to measure friction more directly. If visitors are dropping off at a specific scroll depth before your changes and that drop-off point shifts after your changes, you have signal about which objection was causing the problem. Our guide on [what exit intent data reveals about landing page friction](/articles/exit-intent-data-for-landing-pages) covers this measurement approach in detail.
+You can also use exit intent data to measure friction more directly. If visitors are dropping off at a specific scroll depth before your changes and that drop-off point shifts after your changes, you have signal about which objection was causing the problem. Our guide on [what exit intent data reveals about landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction) covers this measurement approach in detail.
 
-Be careful with sequential testing, though. Running tests one after another without accounting for time-based effects can lead to false conclusions. Make sure you understand [why sequential A/B tests give you false winners](/articles/sample-ratio-test-data) before drawing conclusions from your results.
+Be careful with sequential testing, though. Running tests one after another without accounting for time-based effects can lead to false conclusions. Make sure you understand [why sequential A/B tests give you false winners](/articles/why-sequential-ab-tests-give-you-false-winners) before drawing conclusions from your results.
 
 ## Common Mistakes in Objection-Based Copy
 
@@ -3198,10 +3198,10 @@ If you want to work with someone who has architected objection-driven copy acros
     categorySlug: "copywriting",
     metaDescription: "Headline clarity testing reveals when clever or mysterious headlines hurt conversions. Learn the thresholds based on traffic source and awareness stage.",
     excerpt: "That clever headline you love might be costing you sales. Data shows curiosity-driven copy has a breaking point where clarity wins every time.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/when-curiosity-headlines-kill-conversion-rates-1772700612693.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/when-curiosity-headlines-kill-conversion-rates-1772807681886.png",
     altText: "Split screen showing two webpage headlines on monitors, one cryptic and one direct, with conversion metrics displayed below each, dark editorial lighting",
     datePublished: "2026-02-09",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# When Curiosity Headlines Kill Conversion Rates
 
 You spent three hours crafting the perfect headline. It's clever. It teases without revealing. It sounds like something you'd read in a magazine feature. And it's destroying your conversion rate.
@@ -3216,7 +3216,7 @@ Curiosity gaps work by creating a psychological itch. You present partial inform
 
 But here's what the click-focused metrics don't show you: what happens after the click matters more than the click itself.
 
-A study by the Nielsen Norman Group on [web reading patterns](https://www.nngroup.com/articles/gestalt-principles-for-user-experience/) found that users decide whether to stay on a page within 10 to 20 seconds. If your headline created curiosity but your above-the-fold content doesn't immediately satisfy or redirect that curiosity, visitors bounce. They don't scroll. They don't convert.
+A study by the Nielsen Norman Group on [web reading patterns](https://www.nngroup.com/articles/how-users-read-on-the-web/) found that users decide whether to stay on a page within 10 to 20 seconds. If your headline created curiosity but your above-the-fold content doesn't immediately satisfy or redirect that curiosity, visitors bounce. They don't scroll. They don't convert.
 
 The conversion rate equation isn't: Curiosity → Click → Conversion.
 
@@ -3235,7 +3235,7 @@ Proper headline clarity testing segments results by:
 - Device type (mobile vs desktop reading contexts)
 - Time on site before reaching the headline
 
-When you break down results this way, patterns emerge that single-variant testing obscures. If you're running [sequential A/B tests](/articles/sample-ratio-test-data), you might miss these segment-specific insights entirely because the traffic composition shifts over time.
+When you break down results this way, patterns emerge that single-variant testing obscures. If you're running [sequential A/B tests](/articles/why-sequential-ab-tests-give-you-false-winners), you might miss these segment-specific insights entirely because the traffic composition shifts over time.
 
 Here's what the data consistently shows:
 
@@ -3294,7 +3294,7 @@ Example: "What high-growth startups know about hiring that you don't."
 **Direct variant:** States the benefit explicitly, positions the product clearly, resolves the promise immediately.
 Example: "Hire 40% faster with AI-powered candidate screening."
 
-Run the test across all traffic sources for at least two full business cycles (typically 2-4 weeks, depending on your volume). Make sure you're checking for [sample ratio mismatch](/articles/sample-ratio-test-data) to ensure your test is valid.
+Run the test across all traffic sources for at least two full business cycles (typically 2-4 weeks, depending on your volume). Make sure you're checking for [sample ratio mismatch](/articles/how-to-detect-sample-ratio-mismatch-in-split-tests) to ensure your test is valid.
 
 Then break down results by segment. Your overall winner might hide segment losers. If curiosity wins overall but direct wins on paid search (often your most expensive traffic), you're leaving money on the table.
 
@@ -3353,7 +3353,7 @@ Blog content, lead magnets, and email subject lines are safer places for curiosi
 **Step 5: Measure by segment, not overall.**
 Your testing tool probably shows you an overall winner. Ignore it until you've looked at the segment breakdown. A headline that wins by 2% overall might be losing by 15% on your most valuable traffic source.
 
-If you want to understand how your [hero section formulas](/articles/5-hero-section-formulas) interact with headline choice, test them together. Headlines don't exist in isolation. They work with subheadlines, images, and above-the-fold layouts to create a first impression.
+If you want to understand how your [hero section formulas](/articles/5-hero-section-formulas-that-convert-cold-traffic) interact with headline choice, test them together. Headlines don't exist in isolation. They work with subheadlines, images, and above-the-fold layouts to create a first impression.
 
 ## The Clarity Continuum
 
@@ -3374,7 +3374,7 @@ The mistake is assuming all traffic needs the same position on this continuum. T
 
 A headline doesn't convert visitors by itself. It works with every other element on the page. When you find that direct headlines beat curiosity, the win might be explained by interactions with your subheadline, your hero image, or your CTA placement.
 
-Consider testing [interaction effects across pages](/articles/page-level-interaction-effects-testing) to understand whether the headline effect is stable or depends on other elements. A curiosity headline might work fine if paired with a direct subheadline that resolves the intrigue. It might fail with a vague subheadline that compounds the confusion.
+Consider testing [interaction effects across pages](/articles/how-to-test-for-interaction-effects-across-pages) to understand whether the headline effect is stable or depends on other elements. A curiosity headline might work fine if paired with a direct subheadline that resolves the intrigue. It might fail with a vague subheadline that compounds the confusion.
 
 This is why single-element testing has limits. You can declare "direct headlines win" based on your test, but that finding might not generalize to a different page design or a different subheadline treatment.
 
@@ -3406,10 +3406,10 @@ If you want guidance building a headline testing framework that accounts for tra
     categorySlug: "user-experience-ux",
     metaDescription: "Rage click analysis reveals where users experience broken expectations. Learn to identify click patterns, diagnose root causes, and prioritize fixes that reduce friction.",
     excerpt: "Users don't rage click without reason. Those frustrated bursts of clicking pinpoint exactly where your interface breaks promises. Here's how to read them.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/what-rage-clicks-tell-you-about-ux-friction-points-1772700630479.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/what-rage-clicks-tell-you-about-ux-friction-points-1772807692966.png",
     altText: "Heat map visualization showing concentrated red click clusters on a product page button, dark interface with warm color intensity highlighting user frustration zones",
     datePublished: "2026-02-07",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# What Rage Clicks Tell You About UX Friction Points
 
 You've watched the recording three times. A user lands on your checkout page, hovers over the "Apply Coupon" button, and clicks it. Then clicks it again. And again. Six, seven, eight frantic clicks in under two seconds before they abandon the cart entirely. You already know what went wrong. The button looked clickable but wasn't actually wired to anything visible happening.
@@ -3463,7 +3463,7 @@ Rage clicks on form submission buttons often indicate that required fields aren'
 
 This pattern correlates strongly with increased form abandonment. When you see rage clicks on submit buttons specifically, audit your form validation. Is the error message visible without scrolling? Is the field with the error visually highlighted? Does the focus state help guide the user to the problem?
 
-Our article on [how form length affects lead quality vs quantity](/articles/form-length-and-lead-quality) explores the broader relationship between form design and conversion. The principle applies here: every additional point of friction on a form compounds the likelihood of abandonment.
+Our article on [how form length affects lead quality vs quantity](/articles/how-form-length-affects-lead-quality-vs-quantity) explores the broader relationship between form design and conversion. The principle applies here: every additional point of friction on a form compounds the likelihood of abandonment.
 
 ### Pattern 5: The Performance Lag
 
@@ -3543,7 +3543,7 @@ This deeper analysis often reveals design system issues that individual hotspot 
 
 Rage clicks aren't the only signal of UX friction. They work best when combined with other behavioral indicators.
 
-Exit intent data shows when users are about to leave, but not why. Our guide on [what exit intent data reveals about landing page friction](/articles/exit-intent-data-for-landing-pages) covers this complementary signal in depth. Combined with rage click data, you can identify whether users are leaving because of specific frustrations (rage clicks near exit) or general disinterest (no rage clicks, just departure).
+Exit intent data shows when users are about to leave, but not why. Our guide on [what exit intent data reveals about landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction) covers this complementary signal in depth. Combined with rage click data, you can identify whether users are leaving because of specific frustrations (rage clicks near exit) or general disinterest (no rage clicks, just departure).
 
 Scroll depth shows whether users engage with content below the fold, but rage clicks tell you whether they can interact with it. A user might scroll to the bottom of a long form but rage click the submit button because they can't figure out the hidden required field.
 
@@ -3585,10 +3585,10 @@ If you want guidance from someone who has analyzed billions of dollars in CRO ca
     categorySlug: "user-experience-ux",
     metaDescription: "Learn cognitive load optimization with a practical scoring system. Audit choice architecture, information density, and visual complexity to reduce friction.",
     excerpt: "Your page works harder than it needs to. A cognitive load audit reveals where mental strain kills conversions and shows you exactly what to cut.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-audit-pages-for-cognitive-load-issues-1772700638497.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-audit-pages-for-cognitive-load-issues-1772807699559.png",
     altText: "A website wireframe with highlighted sections showing complexity scores and annotation markers, dark editorial studio lighting with moody contrast",
     datePublished: "2026-02-05",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# How to Audit Pages for Cognitive Load Issues
 
 Your visitors leave before they buy, and you blame the offer. But the real problem might be simpler: your page exhausts them before they can decide. Mental strain has a cost, and that cost shows up in your conversion rate.
@@ -3692,7 +3692,7 @@ Audit your pages with these questions:
 
 Review your analytics data during this audit. If 80% of customers choose the same 2 variants, those should dominate the visual hierarchy. The other options can exist without competing for attention.
 
-This type of friction analysis connects directly to [what exit intent data reveals about landing page friction](/articles/exit-intent-data-for-landing-pages). Users who struggle with choice architecture often trigger exit behavior before adding to cart.
+This type of friction analysis connects directly to [what exit intent data reveals about landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction). Users who struggle with choice architecture often trigger exit behavior before adding to cart.
 
 ### Decision Simplification Tactics
 
@@ -3837,7 +3837,7 @@ A complete cognitive load audit produces a scorecard you can track over time. Cr
 
 Run this audit quarterly, after any major redesign, and before launching A/B tests. Knowing your baseline cognitive load helps you design cleaner variants and interpret test results accurately.
 
-When your landing page variants perform differently than expected, cognitive load differences often explain the gap. This connects to [calculating minimum detectable effect before testing](/articles/minimum-detectable-effect). If your baseline cognitive load is extremely high, even small reductions can produce outsized conversion lifts.
+When your landing page variants perform differently than expected, cognitive load differences often explain the gap. This connects to [calculating minimum detectable effect before testing](/articles/calculate-minimum-detectable-effect-before-testing). If your baseline cognitive load is extremely high, even small reductions can produce outsized conversion lifts.
 
 ## Common Audit Mistakes to Avoid
 
@@ -3883,10 +3883,10 @@ If you want expert guidance building a systematic CRO practice, [Dylan Ander](ht
     categorySlug: "user-experience-ux",
     metaDescription: "Most visitors abandon pages at 40% scroll depth. Learn how to diagnose dropout zones with cohort analysis and fix the content causing conversion barriers.",
     excerpt: "Your visitors are leaving before they see your offer. Scroll depth optimization starts with understanding why 40% is the silent conversion killer.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/why-40-scroll-depth-is-your-real-conversion-barrier-1772700647262.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/why-40-scroll-depth-is-your-real-conversion-barrier-1772807706413.png",
     altText: "Laptop screen displaying a scroll depth heatmap with thermal color gradient showing a distinct dropout zone at the 40% mark, dark editorial lighting",
     datePublished: "2026-02-04",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Why 40% Scroll Depth Is Your Real Conversion Barrier
 
 You built a landing page with a compelling offer. The headline tested well. The CTA button is bright and impossible to miss. But conversions stay flat. Here is the uncomfortable truth: most of your visitors never saw that offer.
@@ -3953,7 +3953,7 @@ Visitors do not consciously decide to stop scrolling. The decision happens below
 
 **Sunk cost fallacy** works in your favor if you can get visitors past 50%. Once someone has invested time scrolling, they are more likely to keep going. The 40% mark is the danger zone because the visitor has not yet committed enough to feel invested.
 
-This is why your [hero section matters so much](/articles/5-hero-section-formulas). If the opening creates strong engagement, visitors develop momentum. If the opening is weak, they never build enough investment to push through the mid-page friction.
+This is why your [hero section matters so much](/articles/5-hero-section-formulas-that-convert-cold-traffic). If the opening creates strong engagement, visitors develop momentum. If the opening is weak, they never build enough investment to push through the mid-page friction.
 
 ## Fixing the 40% Barrier: Content Restructuring
 
@@ -3987,7 +3987,7 @@ If visitors reach your pricing section but abandon there, that is a pricing obje
 
 If visitors scroll all the way down but do not convert, the problem is likely the offer itself or the final CTA. Test the value proposition.
 
-This prioritization prevents you from wasting tests on low-impact changes. The statistical discipline you need for proper A/B testing becomes more valuable when you apply it to the right problems. Running [sequential tests without understanding their limitations](/articles/sample-ratio-test-data) wastes time, but running tests on content visitors never see wastes even more.
+This prioritization prevents you from wasting tests on low-impact changes. The statistical discipline you need for proper A/B testing becomes more valuable when you apply it to the right problems. Running [sequential tests without understanding their limitations](/articles/why-sequential-ab-tests-give-you-false-winners) wastes time, but running tests on content visitors never see wastes even more.
 
 ## The Mobile Scroll Depth Penalty
 
@@ -4029,7 +4029,7 @@ Context matters. Do not chase a higher scroll depth number for its own sake. Cha
 
 ## The Interaction Between Scroll Depth and Exit Intent
 
-Scroll depth data pairs powerfully with [exit intent analysis](/articles/exit-intent-data-for-landing-pages). Scroll maps show where visitors stop. Exit intent data shows what they do right before leaving.
+Scroll depth data pairs powerfully with [exit intent analysis](/articles/what-exit-intent-data-reveals-about-landing-page-friction). Scroll maps show where visitors stop. Exit intent data shows what they do right before leaving.
 
 A visitor who scrolls to 40%, then triggers exit intent by moving toward the browser tab, is different from a visitor who scrolls to 40% and sits idle for 30 seconds before leaving. The first visitor is actively disengaging. The second might be distracted or confused.
 
@@ -4094,10 +4094,10 @@ If you want guidance from someone who has optimized billions of dollars in CRO c
     categorySlug: "user-experience-ux",
     metaDescription: "Progressive disclosure patterns boost conversions in specific scenarios. Learn when hiding complexity behind accordions or multi-step flows outperforms single-page layouts.",
     excerpt: "Not every page benefits from showing everything at once. Progressive disclosure patterns increase conversions when complexity overwhelms visitors or decisions require sequential logic.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/when-progressive-disclosure-increases-conversions-1772700656495.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/when-progressive-disclosure-increases-conversions-1772807713205.png",
     altText: "A laptop screen displaying a multi-step checkout flow with numbered steps and a progress bar, dark moody studio lighting with shallow depth of field",
     datePublished: "2026-02-02",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# When Progressive Disclosure Increases Conversions
 
 You have spent weeks optimizing your landing page. The copy is sharp. The social proof is compelling. The CTA button is the right shade of orange. But the bounce rate keeps climbing, and conversions stay flat. The problem might not be what you are showing. It might be that you are showing too much at once.
@@ -4108,7 +4108,7 @@ Progressive disclosure patterns solve this by revealing information only when vi
 
 Progressive disclosure is an interaction design pattern where you hide secondary information behind a user action. Accordions, multi-step forms, tabbed content, and wizard flows all fall under this umbrella. The goal is reducing cognitive load by presenting only what matters at each decision point.
 
-The concept comes from human-computer interaction research dating back to the 1980s. [Jakob Nielsen's research at Nielsen Norman Group](https://www.nngroup.com/articles/progressive-disclosure-patterns/) has documented its effectiveness across interface types, showing that users often perform better when information is staged rather than presented all at once.
+The concept comes from human-computer interaction research dating back to the 1980s. [Jakob Nielsen's research at Nielsen Norman Group](https://www.nngroup.com/articles/progressive-disclosure/) has documented its effectiveness across interface types, showing that users often perform better when information is staged rather than presented all at once.
 
 But here is where most conversion practitioners get it wrong: progressive disclosure is not universally better. It increases conversions only in specific scenarios. In others, it actively hurts performance by adding friction.
 
@@ -4134,7 +4134,7 @@ Lead generation for high-ticket services faces a specific challenge. Visitors kn
 
 Progressive forms that start with low-commitment questions, asking about their situation before requesting contact details, convert higher because trust builds with each micro-commitment. By the time visitors reach the contact fields, they have already invested time and attention. Abandoning feels like wasting that investment.
 
-This relates directly to [how form length affects lead quality vs quantity](/articles/form-length-and-lead-quality). The sequencing of questions matters as much as the total count.
+This relates directly to [how form length affects lead quality vs quantity](/articles/how-form-length-affects-lead-quality-vs-quantity). The sequencing of questions matters as much as the total count.
 
 ### Scenario 3: Mobile Experiences With Complex Information Architecture
 
@@ -4215,7 +4215,7 @@ Measure time-to-completion. Progressive flows should reduce time-to-purchase for
 
 Segment by device. A pattern that works on mobile may fail on desktop. Test separately and implement device-specific experiences if the data supports it.
 
-Watch for interaction effects. Changes to your progressive flow can impact other pages. Testing for [interaction effects across pages](/articles/page-level-interaction-effects-testing) ensures you capture the full picture.
+Watch for interaction effects. Changes to your progressive flow can impact other pages. Testing for [interaction effects across pages](/articles/how-to-test-for-interaction-effects-across-pages) ensures you capture the full picture.
 
 ## Common Mistakes That Undermine Progressive Disclosure
 
@@ -4249,7 +4249,7 @@ Implement history API integration so each step creates a browser history entry. 
 
 Splitting traffic between a progressive and flat version seems straightforward, but several factors complicate the analysis.
 
-Sample size requirements increase when testing multi-step flows because you need statistical power at each step, not just for overall conversion. [Calculate your minimum detectable effect](/articles/minimum-detectable-effect) based on the step with the smallest baseline conversion.
+Sample size requirements increase when testing multi-step flows because you need statistical power at each step, not just for overall conversion. [Calculate your minimum detectable effect](/articles/calculate-minimum-detectable-effect-before-testing) based on the step with the smallest baseline conversion.
 
 Run tests long enough to capture weekly patterns. B2B products often see different behavior on weekends. Consumer products see different patterns during commute hours versus evening hours. A test that runs Monday through Thursday might capture a non-representative sample.
 
@@ -4272,7 +4272,7 @@ These numbers come from public case studies and anonymized client data across CR
 
 Not every page warrants testing this pattern. Focus testing resources where the conditions suggest potential upside.
 
-Start with pages that have high [exit intent data revealing friction](/articles/exit-intent-data-for-landing-pages). If users are leaving before scrolling to your CTA, excessive upfront information might be the cause.
+Start with pages that have high [exit intent data revealing friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction). If users are leaving before scrolling to your CTA, excessive upfront information might be the cause.
 
 Look at form abandonment reports. If users start forms and drop off before field three, the cognitive load of seeing all fields simultaneously might be the issue.
 
@@ -4302,10 +4302,10 @@ If you want guidance on whether progressive disclosure fits your specific conver
     categorySlug: "user-experience-ux",
     metaDescription: "Learn how gestalt principles design patterns like proximity, similarity, and continuity create visual hierarchy that directs visitors toward your conversion elements.",
     excerpt: "Your visitors process page layouts in milliseconds using hardwired visual shortcuts. Learn how gestalt principles shape that perception and guide attention to your CTA.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/apply-gestalt-principles-to-guide-visitor-attention-1772700663649.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/apply-gestalt-principles-to-guide-visitor-attention-1772807728170.png",
     altText: "Abstract composition showing geometric shapes arranged using proximity and similarity principles with a highlighted focal point, dark editorial lighting",
     datePublished: "2026-01-31",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Apply Gestalt Principles to Guide Visitor Attention
 
 You have three seconds. Maybe less. That is how long visitors spend deciding whether your page deserves their attention or whether the back button does. The frustrating part? Most of that decision happens before they read a single word.
@@ -4320,7 +4320,7 @@ Your visitors are not looking at your page as a collection of buttons, images, h
 
 The researchers identified several principles that govern this automatic grouping. For conversion-focused design, three of these principles do most of the heavy lifting: proximity, similarity, and continuity. Master these three, and you control where attention flows on your page.
 
-A [study from the Nielsen Norman Group](https://www.nngroup.com/articles/progressive-disclosure-patterns/) confirmed what Gestalt researchers suspected decades earlier: web users do not read. They scan in predictable patterns shaped by visual hierarchy. The pages that convert are the ones that use this scanning behavior intentionally, not the ones that fight against it.
+A [study from the Nielsen Norman Group](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/) confirmed what Gestalt researchers suspected decades earlier: web users do not read. They scan in predictable patterns shaped by visual hierarchy. The pages that convert are the ones that use this scanning behavior intentionally, not the ones that fight against it.
 
 ## Proximity: The Most Powerful Grouping Principle
 
@@ -4397,7 +4397,7 @@ Most landing pages fail at hierarchy because designers try to make everything fe
 
 Strong hierarchy requires restraint. You need to make 90% of your page visually quiet so that 10% can be visually loud. The gestalt principles tell you how to create that quiet: through consistent similarity, predictable proximity, and smooth continuity. Elements that follow these patterns recede into the background. Elements that break them command attention.
 
-For a deeper look at how these principles apply specifically to hero sections, see our guide on [5 hero section formulas that convert cold traffic](/articles/5-hero-section-formulas). The hero is where visual hierarchy matters most because it shapes the first impression.
+For a deeper look at how these principles apply specifically to hero sections, see our guide on [5 hero section formulas that convert cold traffic](/articles/5-hero-section-formulas-that-convert-cold-traffic). The hero is where visual hierarchy matters most because it shapes the first impression.
 
 ## Practical Application: Auditing Your Page
 
@@ -4433,7 +4433,7 @@ Too many elements grouped together by proximity. Visitors cannot distinguish ind
 
 *Fix:* Increase internal spacing. Break large groups into smaller, focused chunks. Each proximity group should contain 3-5 elements maximum.
 
-This type of friction analysis connects directly to user behavior data. If you want to understand what your current design is doing to visitor attention, our piece on [what exit intent data reveals about landing page friction](/articles/exit-intent-data-for-landing-pages) shows how to interpret the signals.
+This type of friction analysis connects directly to user behavior data. If you want to understand what your current design is doing to visitor attention, our piece on [what exit intent data reveals about landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction) shows how to interpret the signals.
 
 ## Testing Gestalt-Based Redesigns
 
@@ -4446,7 +4446,7 @@ Start with hypothesis-driven tests:
 
 Measure the specific behavior each change targets. Proximity changes should affect how visitors process related elements together. Use scroll depth and element visibility data to see if the groupings work. Similarity changes should affect where attention lands. Use click heatmaps to see if the intended element now captures more focus. Continuity changes should affect scan paths. Use session recordings to see if eyes follow the intended route.
 
-When your [tests for interaction effects across pages](/articles/page-level-interaction-effects-testing) show that a gestalt-based change on your landing page affects downstream conversion behavior, you know the principle is working. Visitors are processing the page as intended, and that processing translates to different actions.
+When your [tests for interaction effects across pages](/articles/how-to-test-for-interaction-effects-across-pages) show that a gestalt-based change on your landing page affects downstream conversion behavior, you know the principle is working. Visitors are processing the page as intended, and that processing translates to different actions.
 
 ## Beyond Landing Pages: Gestalt in User Flows
 
@@ -4508,10 +4508,10 @@ If you want expert guidance on applying these principles to your specific pages,
     categorySlug: "data-analysis",
     metaDescription: "Segment analysis testing reveals winning variations hiding in losing tests. Learn to spot Simpson's Paradox and find winners by device, traffic source, and user type.",
     excerpt: "Your A/B test says the variation lost. But what if it actually won for your highest-value customers and you just couldn't see it? Segment analysis testing uncovers the truth.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-find-hidden-winners-in-segment-analysis-1772700671821.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/how-to-find-hidden-winners-in-segment-analysis-1772807767557.png",
     altText: "Split screen showing aggregate test results on left with red downward arrow and segmented results on right with green upward arrows for mobile and paid traffic segments, dark analytics dashboard aesthetic",
     datePublished: "2026-01-29",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# How to Find Hidden Winners in Segment Analysis
 
 You ran the test. You hit statistical significance. The variation lost by 4%. Time to move on, right? Except buried in that "losing" test is a variation that increased revenue 23% for your paid traffic segment and 18% for mobile users. You just killed a winner because you only looked at the aggregate.
@@ -4600,7 +4600,7 @@ This is conservative, but it prevents you from chasing noise. For a more balance
 
 A segment-level effect might be statistically significant but too small to matter. Before the test, define your minimum detectable effect for each segment. If you need at least a 10% lift to justify implementation complexity, don't celebrate a 3% segment-level win just because the p-value is low.
 
-Understanding [how to calculate minimum detectable effect before testing](/articles/minimum-detectable-effect) will help you set these thresholds appropriately.
+Understanding [how to calculate minimum detectable effect before testing](/articles/calculate-minimum-detectable-effect-before-testing) will help you set these thresholds appropriately.
 
 ## Real Example: The Pricing Page That Lost Overall But Won Big
 
@@ -4626,7 +4626,7 @@ I need to be direct about something. Segment analysis is a double-edged sword. T
 
 If you run a test, see it lose, and then start slicing the data by every dimension available until you find a segment that shows a win, you are p-hacking. You will eventually find something statistically significant by pure chance.
 
-This is why [sequential A/B testing methods can give you false winners](/articles/sample-ratio-test-data) when misapplied. The same logic applies to segment analysis. Every additional comparison you make increases your false positive risk.
+This is why [sequential A/B testing methods can give you false winners](/articles/why-sequential-ab-tests-give-you-false-winners) when misapplied. The same logic applies to segment analysis. Every additional comparison you make increases your false positive risk.
 
 Protect yourself:
 
@@ -4680,7 +4680,7 @@ The solution is patience, not compromise. Run tests longer when segment analysis
 
 Sometimes the interesting finding is not how a segment responds to a variation, but how the combination of segments responds. Mobile users from paid traffic might behave differently than mobile users from organic traffic. New desktop visitors might respond differently than returning desktop visitors.
 
-These are called interaction effects, and they require even more statistical power to detect reliably. For guidance on testing these complex relationships, read [how to test for interaction effects across pages](/articles/page-level-interaction-effects-testing).
+These are called interaction effects, and they require even more statistical power to detect reliably. For guidance on testing these complex relationships, read [how to test for interaction effects across pages](/articles/how-to-test-for-interaction-effects-across-pages).
 
 Do not attempt interaction analysis unless you have substantial traffic volume and a strong hypothesis about why the interaction should exist. Otherwise, you are just multiplying your false positive risk.
 
@@ -4727,10 +4727,10 @@ If you want to learn from someone who has applied these principles across billio
     categorySlug: "data-analysis",
     metaDescription: "Compare five attribution models using funnel data to see which traffic sources deserve more credit. Last-click attribution blinds you to your best channels.",
     excerpt: "Last-click attribution steals credit from channels that actually drive your pipeline. Here's how to compare attribution models and find where to invest.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/why-last-click-attribution-hides-your-best-channels-1772700687894.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/why-last-click-attribution-hides-your-best-channels-1772807773970.png",
     altText: "Marketing funnel visualization showing multiple touchpoints with different attribution weights, dark analytics dashboard background with conversion path highlighted",
     datePublished: "2026-01-28",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Why Last-Click Attribution Hides Your Best Channels
 
 You cut paid social spend last quarter because the numbers said it was underperforming. Revenue dropped. Now you're scrambling to figure out what happened.
@@ -4837,7 +4837,7 @@ After running this analysis across dozens of accounts, certain patterns emerge c
 
 **Branded search and direct traffic are overcredited.** These channels capture intent that other channels created. A prospect who types your brand name into Google already knows about you. Something else made that happen. But under last-click, branded search gets full credit.
 
-This analysis connects directly to understanding [what exit intent data reveals about landing page friction](/articles/exit-intent-data-for-landing-pages). The same prospect might abandon your landing page multiple times across different channels before finally converting. Attributing that conversion only to the final session misses the full picture of what worked and what did not.
+This analysis connects directly to understanding [what exit intent data reveals about landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction). The same prospect might abandon your landing page multiple times across different channels before finally converting. Attributing that conversion only to the final session misses the full picture of what worked and what did not.
 
 ## Choosing the Right Model for Your Business
 
@@ -4851,7 +4851,7 @@ No single attribution model works for every business. The right choice depends o
 
 **Retargeting-heavy strategy:** Be careful with last-click. Retargeting will always look efficient because it only targets people already in your funnel. That efficiency is partially an artifact of the attribution model, not just the channel's performance.
 
-The decision about which model to use also affects how you design tests. When you run [experiments that test for interaction effects across pages](/articles/page-level-interaction-effects-testing), your attribution model determines which conversions get counted and which channels get credit. A test that looks positive under last-click might show different results under position-based attribution.
+The decision about which model to use also affects how you design tests. When you run [experiments that test for interaction effects across pages](/articles/how-to-test-for-interaction-effects-across-pages), your attribution model determines which conversions get counted and which channels get credit. A test that looks positive under last-click might show different results under position-based attribution.
 
 ## Moving Beyond Single-Model Thinking
 
@@ -4937,10 +4937,10 @@ If you want expert guidance on building attribution systems that reveal the true
     categorySlug: "data-analysis",
     metaDescription: "Learn cohort retention analysis to connect landing page changes to 90-day customer value. Move beyond conversions and measure what actually matters to revenue.",
     excerpt: "Your winning A/B test might be losing you money. Cohort retention analysis shows you which landing page changes create customers who stick around.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/build-cohort-analysis-to-predict-ltv-impact-1772700696920.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/build-cohort-analysis-to-predict-ltv-impact-1772807780819.png",
     altText: "Data visualization showing customer cohort retention curves declining over 90 days on a dark analytics dashboard with colored trend lines",
     datePublished: "2026-01-26",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Build Cohort Analysis to Predict LTV Impact
 
 You ran the test. The new landing page won by 14%. Your team celebrated. Three months later, customer support is drowning in refund requests from people who converted on that "winning" variant.
@@ -5021,7 +5021,7 @@ Common elements that affect retention:
 
 **Commitment language**: Copy that emphasizes flexibility ("cancel anytime") attracts people who intend to cancel. Copy that emphasizes transformation attracts people investing in change.
 
-The [NN/g research on user expectations](https://www.nngroup.com/articles/website-attribution-models-for-ecommerce/) shows that mismatches between what users expect and what they experience create friction that compounds over time. Your landing page sets those expectations. If it sets the wrong ones, retention suffers.
+The [NN/g research on user expectations](https://www.nngroup.com/articles/mental-models/) shows that mismatches between what users expect and what they experience create friction that compounds over time. Your landing page sets those expectations. If it sets the wrong ones, retention suffers.
 
 Document what each variant changed. When you see retention differences, trace them back to specific elements. This builds institutional knowledge about which optimization approaches create lasting value versus short-term conversion bumps.
 
@@ -5031,7 +5031,7 @@ Conversion rate reaches statistical significance faster than retention rate. Thi
 
 You need larger sample sizes for retention analysis. The variance is higher because you're measuring behavior over extended periods.
 
-Before you run a test, [calculate your minimum detectable effect](/articles/minimum-detectable-effect) for both conversion rate and projected LTV. You might need 10,000 conversions per variant to detect a meaningful difference in 90-day retention, even if you only needed 1,000 to detect a conversion rate difference.
+Before you run a test, [calculate your minimum detectable effect](/articles/calculate-minimum-detectable-effect-before-testing) for both conversion rate and projected LTV. You might need 10,000 conversions per variant to detect a meaningful difference in 90-day retention, even if you only needed 1,000 to detect a conversion rate difference.
 
 This changes how you plan tests. Short tests that reach quick significance on conversion rate might need to run much longer to generate enough data for retention analysis. Or you need to run the test, pick a winner for conversion rate, but continue tracking both cohorts for 90 days before making a final value judgment.
 
@@ -5049,7 +5049,7 @@ Cohort analysis seems simple, but small errors in setup create large errors in c
 
 **Insufficient waiting periods**: You can't calculate 90-day retention for a cohort until 90 days have passed. This sounds obvious, but impatient teams extrapolate from 30-day data. Retention curves are rarely linear. Wait for real data.
 
-One subtle mistake deserves special attention: correlation without causation. Your landing page variant might correlate with retention differences because of a confound you didn't measure. Maybe Variant B ran during a sale period that attracted different customer types. Maybe one traffic source was over-indexed on a particular variant due to [sample ratio mismatch](/articles/sample-ratio-test-data).
+One subtle mistake deserves special attention: correlation without causation. Your landing page variant might correlate with retention differences because of a confound you didn't measure. Maybe Variant B ran during a sale period that attracted different customer types. Maybe one traffic source was over-indexed on a particular variant due to [sample ratio mismatch](/articles/how-to-detect-sample-ratio-mismatch-in-split-tests).
 
 Document your assumptions. Verify that traffic sources, device types, and demographic distributions were balanced across variants. If they weren't, you're not measuring landing page impact. You're measuring audience differences.
 
@@ -5104,7 +5104,7 @@ Start with your most important tests. If you're changing pricing presentation, m
 
 Cohort retention analysis explains what happened. It doesn't explain why. To understand the mechanism, combine it with other data sources.
 
-[Exit intent data reveals landing page friction](/articles/exit-intent-data-for-landing-pages) that might correlate with customer quality. If your high-converting variant triggers exit intent popups at a higher rate, you're catching people who weren't fully convinced. Those "saved" conversions might churn at higher rates.
+[Exit intent data reveals landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction) that might correlate with customer quality. If your high-converting variant triggers exit intent popups at a higher rate, you're catching people who weren't fully convinced. Those "saved" conversions might churn at higher rates.
 
 Session recordings from your winning variant can show whether customers read the fine print or scroll past important details. Heatmaps reveal whether attention went to value propositions or discount badges.
 
@@ -5144,10 +5144,10 @@ If you want guidance building this capability into your CRO program, [Dylan Ande
     categorySlug: "data-analysis",
     metaDescription: "Learn statistical power calculation to prevent false negatives in A/B tests. Stop killing winning variations due to underpowered experiments.",
     excerpt: "Your A/B test showed no winner. But did the variation actually fail, or did your test lack the power to detect a real difference? Statistical power calculation tells you which.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/calculate-statistical-power-to-avoid-false-negatives-1772700707427.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/calculate-statistical-power-to-avoid-false-negatives-1772807793389.png",
     altText: "Split testing dashboard showing statistical power meter at 80% with sample size calculations on a dark monitor screen, cinematic lighting",
     datePublished: "2026-01-24",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Calculate Statistical Power to Avoid False Negatives
 
 You ran the test for two weeks. The variation looked promising at first, then leveled off. When you ended the experiment, the tool said "no significant difference." So you kept the control and moved on to the next idea.
@@ -5223,7 +5223,7 @@ You need roughly 95,000 total visitors (both variations combined) to reliably de
 
 If your site gets 5,000 visitors per week to this page, you are looking at a 19-week test. That is probably too long. The solution is not to end the test early. The solution is to adjust your expectations about what effect size you can detect, or to find ways to increase traffic to the test.
 
-This calculation reveals an uncomfortable truth: most ecommerce sites do not have enough traffic to detect small effects quickly. This is why [calculating minimum detectable effect before testing](/articles/minimum-detectable-effect) is critical. You need to know your constraints before you commit to a test.
+This calculation reveals an uncomfortable truth: most ecommerce sites do not have enough traffic to detect small effects quickly. This is why [calculating minimum detectable effect before testing](/articles/calculate-minimum-detectable-effect-before-testing) is critical. You need to know your constraints before you commit to a test.
 
 ## How to Calculate Power After Your Test
 
@@ -5278,7 +5278,7 @@ But traffic does not always split evenly. Technical bugs, cookie issues, and cac
 
 If your split is 60/40 instead of 50/50, you lose statistical power because the smaller group constrains your analysis. The effective sample size is limited by the smaller variation. Worse, SRM often indicates a deeper technical problem that biases results beyond just the power reduction.
 
-Always check for [sample ratio mismatch in split tests](/articles/sample-ratio-test-data) before interpreting results. If SRM exists, your power calculation is wrong, and your results are unreliable regardless of what the p-value says.
+Always check for [sample ratio mismatch in split tests](/articles/how-to-detect-sample-ratio-mismatch-in-split-tests) before interpreting results. If SRM exists, your power calculation is wrong, and your results are unreliable regardless of what the p-value says.
 
 ## Practical Power Thresholds by Test Type
 
@@ -5304,7 +5304,7 @@ If you practice sequential testing, use methods designed for it: group sequentia
 
 This is a common source of underpowered tests. Teams look at results after three days, see no significant difference with 20% of the planned sample, and conclude the test is "trending negative." But a 20% interim look has far less power than the final analysis. Early non-significance tells you almost nothing.
 
-Understanding [why sequential A/B tests give you false winners](/articles/sample-ratio-test-data) helps you avoid both false positive and false negative traps. The statistical machinery that prevents false positives (alpha adjustment) is separate from the machinery that prevents false negatives (power), but both require respecting the planned sample size.
+Understanding [why sequential A/B tests give you false winners](/articles/why-sequential-ab-tests-give-you-false-winners) helps you avoid both false positive and false negative traps. The statistical machinery that prevents false positives (alpha adjustment) is separate from the machinery that prevents false negatives (power), but both require respecting the planned sample size.
 
 ## Using Power Analysis to Prioritize Tests
 
@@ -5373,10 +5373,10 @@ For teams serious about understanding what their data actually tells them, [Dyla
     categorySlug: "data-analysis",
     metaDescription: "Learn funnel dropout analysis techniques that calculate opportunity value at each step. Prioritize tests where improvements generate the highest revenue impact.",
     excerpt: "Your funnel bleeds revenue at every step. Funnel dropout analysis shows you exactly where to focus testing efforts for maximum impact.",
-    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/visualize-funnel-dropoff-to-prioritize-tests-1772700727919.png",
+    thumbnail: "https://d2xsxph8kpxj0f.cloudfront.net/310519663404057351/dp2m2KZzpEAJHK3xhXkoSn/thumbnails/visualize-funnel-dropoff-to-prioritize-tests-1772807804821.png",
     altText: "Dashboard screen showing a conversion funnel visualization with color-coded dropoff percentages at each stage, dark background with glowing data points",
     datePublished: "2026-01-22",
-    dateModified: "2026-03-05",
+    dateModified: "2026-03-06",
     content: `# Visualize Funnel Dropoff to Prioritize Tests
 
 You ran three tests last quarter. Two won. Revenue stayed flat. The problem is not your testing velocity or your hypothesis quality. The problem is where you pointed those tests.
@@ -5490,7 +5490,7 @@ Once you have opportunity values calculated, build a test priority matrix. Rank 
 
 A cart page test that can run in two weeks with your current traffic beats a homepage test that needs eight weeks to reach statistical significance. Time is a factor because every week you spend on an underpowered test is a week not spent on a faster win.
 
-This connects directly to [calculating minimum detectable effect before testing](/articles/minimum-detectable-effect). If your checkout step only gets 6,300 sessions per month, you need to know what size lift you can reliably detect before committing to a test. A 5% lift might be invisible at that traffic level, making the test a gamble.
+This connects directly to [calculating minimum detectable effect before testing](/articles/calculate-minimum-detectable-effect-before-testing). If your checkout step only gets 6,300 sessions per month, you need to know what size lift you can reliably detect before committing to a test. A 5% lift might be invisible at that traffic level, making the test a gamble.
 
 ## Common Pitfalls in Funnel Visualization
 
@@ -5518,7 +5518,7 @@ At each high-opportunity dropoff point, deploy heatmaps and session recordings t
 
 This qualitative data shapes your test hypotheses. Instead of guessing that a new headline might improve the product page, you observe that users cannot find the CTA and hypothesize that button placement or visual hierarchy is the constraint.
 
-Session recordings are particularly valuable for understanding [exit intent data reveals about landing page friction](/articles/exit-intent-data-for-landing-pages). Users who leave quickly tell a different story than users who scroll, engage, and then abandon.
+Session recordings are particularly valuable for understanding [exit intent data reveals about landing page friction](/articles/what-exit-intent-data-reveals-about-landing-page-friction). Users who leave quickly tell a different story than users who scroll, engage, and then abandon.
 
 ## Building the Visualization Layer
 
@@ -5538,7 +5538,7 @@ Before greenlighting any test, check it against current funnel data. A test idea
 
 This discipline prevents the trap of running tests based on intuition rather than data. Every test consumes traffic, time, and cognitive load. Funnel analysis ensures those resources flow to the highest-yield opportunities.
 
-The practice also exposes [interaction effects across pages](/articles/page-level-interaction-effects-testing). If you run a successful product page test and notice that checkout dropoff increases, the funnel view shows you the downstream impact immediately. Optimization at one stage can introduce friction at another, and without funnel-level monitoring, you might miss the trade-off.
+The practice also exposes [interaction effects across pages](/articles/how-to-test-for-interaction-effects-across-pages). If you run a successful product page test and notice that checkout dropoff increases, the funnel view shows you the downstream impact immediately. Optimization at one stage can introduce friction at another, and without funnel-level monitoring, you might miss the trade-off.
 
 ## Advanced: Cohort-Based Funnel Analysis
 
